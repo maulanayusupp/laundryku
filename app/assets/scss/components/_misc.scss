@@ -1,0 +1,462 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Marquee — pita berjalan berisi nama-nama aroma & janji layanan.
+// =============================================================================
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: $space-sm;
+  border-block: 1px solid rgba(216, 179, 106, 0.28);
+  background: var(--color-ink-900);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 38s) linear infinite;
+
+  .marquee:hover & {
+    animation-play-state: paused;
+  }
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: $space-xl;
+  padding-right: $space-xl;
+  flex-shrink: 0;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  font-family: $font-display;
+  font-size: fluid(18, 26);
+  font-weight: $font-weight-regular;
+  color: $color-porcelain-100;
+  white-space: nowrap;
+}
+
+.marquee__star {
+  color: $color-gold-400;
+  font-size: $text-sm;
+}
+
+.marquee--reverse .marquee__track {
+  animation-direction: reverse;
+}
+
+// =============================================================================
+// Accordion (FAQ)
+// =============================================================================
+.accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+.accordion__item {
+  border-bottom: 1px solid rgba(22, 32, 58, 0.12);
+}
+
+.accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  padding: $space-md 0;
+  text-align: left;
+  font-family: $font-display;
+  font-size: $text-lg;
+  font-weight: $font-weight-semibold;
+  color: var(--color-text);
+  transition: color $duration-base $ease-out-soft;
+
+  @include focus-ring;
+
+  &:hover {
+    color: $color-gold-500;
+  }
+}
+
+.accordion__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: rem(32);
+  height: rem(32);
+  border-radius: 50%;
+  border: 1px solid rgba(22, 32, 58, 0.16);
+  display: grid;
+  place-items: center;
+  transition: background-color $duration-base $ease-out-soft, transform $duration-base $ease-out-soft;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform $duration-base $ease-out-soft, opacity $duration-base $ease-out-soft;
+  }
+
+  &::before {
+    width: rem(12);
+    height: 2px;
+  }
+
+  &::after {
+    width: 2px;
+    height: rem(12);
+  }
+
+  .accordion__trigger[aria-expanded='true'] & {
+    background: $color-ink-800;
+    color: $color-porcelain-50;
+    transform: rotate(180deg);
+
+    &::after {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+  }
+}
+
+.accordion__panel {
+  overflow: hidden;
+}
+
+.accordion__content {
+  padding-bottom: $space-md;
+  max-width: rem(680);
+  color: var(--color-text-muted);
+  line-height: $leading-relaxed;
+  font-size: $text-sm;
+}
+
+// =============================================================================
+// Langkah proses bernomor
+// =============================================================================
+.steps {
+  display: grid;
+  gap: $space-lg;
+  counter-reset: step;
+
+  @include from('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from('lg') {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  padding-top: $space-md;
+  border-top: 1px solid rgba(216, 179, 106, 0.35);
+}
+
+.step__number {
+  font-family: $font-display;
+  font-size: $display-sm;
+  line-height: 1;
+  color: var(--accent, #{$color-gold-400});
+}
+
+.step__title {
+  font-family: $font-display;
+  font-size: $text-lg;
+  font-weight: $font-weight-semibold;
+}
+
+.step__text {
+  font-size: $text-sm;
+  line-height: $leading-relaxed;
+  color: var(--color-text-muted);
+}
+
+// =============================================================================
+// Statistik & fakta
+// =============================================================================
+.stat-row {
+  display: grid;
+  gap: $space-lg;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @include from('md') {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3xs;
+}
+
+.stat__value {
+  font-family: $font-display;
+  font-size: $display-sm;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.stat__label {
+  font-size: $text-xs;
+  letter-spacing: $tracking-wide;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+// =============================================================================
+// Empty state & alert
+// =============================================================================
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-sm;
+  padding: $space-3xl $space-md;
+  border: 1px dashed rgba(22, 32, 58, 0.2);
+  border-radius: $radius-lg;
+  background: var(--color-surface-raised);
+}
+
+.empty-state__icon {
+  width: rem(64);
+  height: rem(64);
+  color: rgba(22, 32, 58, 0.28);
+}
+
+.empty-state__title {
+  font-family: $font-display;
+  font-size: $text-xl;
+  font-weight: $font-weight-semibold;
+}
+
+.empty-state__text {
+  color: var(--color-text-muted);
+  font-size: $text-sm;
+  max-width: rem(420);
+}
+
+.alert {
+  display: flex;
+  gap: $space-xs;
+  align-items: flex-start;
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  font-size: $text-sm;
+  line-height: $leading-normal;
+  border: 1px solid transparent;
+}
+
+.alert__icon {
+  width: rem(18);
+  height: rem(18);
+  flex-shrink: 0;
+  margin-top: rem(2);
+}
+
+.alert--info {
+  background: rgba(47, 191, 151, 0.1);
+  border-color: rgba(47, 191, 151, 0.28);
+  color: #1c6b56;
+}
+
+.alert--warning {
+  background: rgba(216, 179, 106, 0.14);
+  border-color: rgba(216, 179, 106, 0.4);
+  color: #7a5c1e;
+}
+
+.alert--error {
+  background: rgba(217, 83, 79, 0.1);
+  border-color: rgba(217, 83, 79, 0.3);
+  color: #8f2f2c;
+}
+
+// =============================================================================
+// Breadcrumb
+// =============================================================================
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-2xs;
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+}
+
+.breadcrumb__separator {
+  opacity: 0.5;
+}
+
+.breadcrumb__link {
+  @include focus-ring;
+
+  transition: color $duration-fast $ease-out-soft;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.breadcrumb__current {
+  color: var(--color-text);
+  font-weight: $font-weight-medium;
+}
+
+// =============================================================================
+// Toast
+// =============================================================================
+// Ditempatkan di kiri-bawah: sudut kanan-bawah sudah dipakai tombol
+// "kembali ke atas" dan tombol aksi di footer drawer keranjang.
+.toast-stack {
+  position: fixed;
+  z-index: $z-toast;
+  bottom: $space-md;
+  left: $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+  pointer-events: none;
+  max-width: min(#{rem(380)}, calc(100vw - #{$space-lg}));
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  padding: $space-xs $space-md;
+  border-radius: $radius-md;
+  background: $color-ink-800;
+  color: $color-porcelain-50;
+  font-size: $text-sm;
+  font-weight: $font-weight-medium;
+  box-shadow: $shadow-lg;
+  pointer-events: auto;
+  border-left: 3px solid $color-mint-400;
+}
+
+.toast--error {
+  border-left-color: $color-danger;
+}
+
+.toast--info {
+  border-left-color: $color-gold-400;
+}
+
+.toast__icon {
+  width: rem(18);
+  height: rem(18);
+  flex-shrink: 0;
+  color: $color-mint-400;
+}
+
+.toast__close {
+  margin-left: auto;
+  opacity: 0.6;
+  transition: opacity $duration-fast $ease-out-soft;
+
+  @include focus-ring;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  svg {
+    width: rem(14);
+    height: rem(14);
+  }
+}
+
+// =============================================================================
+// Tabel (jam operasional, perbandingan)
+// =============================================================================
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $text-sm;
+
+  th,
+  td {
+    padding: $space-xs $space-sm;
+    text-align: left;
+    border-bottom: 1px solid rgba(22, 32, 58, 0.1);
+  }
+
+  th {
+    font-weight: $font-weight-semibold;
+    color: var(--color-text);
+  }
+
+  td {
+    color: var(--color-text-muted);
+  }
+
+  tr:last-child td,
+  tr:last-child th {
+    border-bottom: 0;
+  }
+}
+
+.table-scroll {
+  overflow-x: auto;
+
+  @include slim-scrollbar;
+}
+
+// =============================================================================
+// Progress bar tipis di puncak halaman
+// =============================================================================
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: calc(#{$z-header} + 1);
+  height: 2px;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, $color-mint-400, $color-gold-400);
+  pointer-events: none;
+}
+
+// =============================================================================
+// Tombol kembali ke atas
+// =============================================================================
+.back-to-top {
+  position: fixed;
+  right: $space-md;
+  bottom: rem(84);
+  z-index: $z-sticky;
+  width: rem(46);
+  height: rem(46);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: $color-ink-800;
+  color: $color-porcelain-50;
+  box-shadow: $shadow-md;
+  transition: transform $duration-base $ease-out-soft, opacity $duration-base $ease-out-soft;
+
+  @include focus-ring;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  svg {
+    width: rem(18);
+    height: rem(18);
+  }
+}

@@ -1,0 +1,144 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Keyframes bersama + kelas untuk directive `v-reveal`.
+// =============================================================================
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.06);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+
+  70% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -160% 0;
+  }
+
+  to {
+    background-position: 160% 0;
+  }
+}
+
+// -- Scroll reveal -----------------------------------------------------------
+.reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity $duration-slow $ease-out-soft var(--reveal-delay, 0ms),
+    transform $duration-slow $ease-out-soft var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+
+  &.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@include respect-motion {
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// -- Transisi antar halaman --------------------------------------------------
+.page-enter-active,
+.page-leave-active {
+  transition: opacity $duration-base $ease-out-soft, transform $duration-base $ease-out-soft;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+}
+
+// -- Transisi generik --------------------------------------------------------
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity $duration-base $ease-out-soft;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition: opacity $duration-base $ease-out-soft, transform $duration-base $ease-out-soft;
+}
+
+.slide-up-enter-from,
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}

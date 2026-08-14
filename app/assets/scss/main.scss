@@ -1,0 +1,37 @@
+// =============================================================================
+// Entry point styling LaundryKu.
+//
+// Urutan impor penting: token → reset → tipografi → animasi → utility →
+// komponen → layout → halaman. Tidak ada CSS inline di komponen; seluruh
+// styling hidup di folder ini.
+//
+// Catatan: barrel `abstracts` sudah di-inject otomatis oleh Vite
+// (lihat `vite.css.preprocessorOptions` di nuxt.config.ts), jadi file ini
+// tidak boleh meng-@use ulang untuk menghindari duplikasi modul.
+// =============================================================================
+
+// -- Fondasi -----------------------------------------------------------------
+@use 'base/root';
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/animations';
+@use 'base/utilities';
+
+// -- Komponen ----------------------------------------------------------------
+@use 'components/button';
+@use 'components/badge';
+@use 'components/form';
+@use 'components/card';
+@use 'components/themes';
+@use 'components/misc';
+
+// -- Layout ------------------------------------------------------------------
+@use 'layout/header';
+@use 'layout/footer';
+@use 'layout/drawer';
+
+// -- Halaman -----------------------------------------------------------------
+@use 'pages/home';
+@use 'pages/shop';
+@use 'pages/checkout';
+@use 'pages/content';

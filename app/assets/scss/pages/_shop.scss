@@ -1,0 +1,311 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Kepala halaman (katalog, tentang, kontak, legal)
+// =============================================================================
+.page-head {
+  position: relative;
+  background: $color-ink-900;
+  color: $color-porcelain-50;
+  padding-top: calc(var(--header-height) + #{$space-2xl});
+  padding-bottom: $space-2xl;
+  overflow: hidden;
+}
+
+.page-head__inner {
+  @include container($container-wide);
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.page-head__title {
+  font-family: $font-display;
+  font-size: $display-lg;
+  font-weight: $font-weight-semibold;
+  line-height: $leading-tight;
+  letter-spacing: $tracking-tight;
+  max-width: rem(880);
+  text-wrap: balance;
+}
+
+.page-head__text {
+  font-size: $text-md;
+  line-height: $leading-relaxed;
+  color: $color-text-light-muted;
+  max-width: rem(620);
+  text-wrap: pretty;
+}
+
+.page-head__glow {
+  position: absolute;
+  width: rem(560);
+  height: rem(560);
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.28;
+  background: radial-gradient(circle, var(--accent, #{$color-gold-400}), transparent 68%);
+  top: -40%;
+  right: -8%;
+  pointer-events: none;
+}
+
+// =============================================================================
+// Katalog
+// =============================================================================
+.catalog {
+  background: var(--color-porcelain-100);
+
+  @include section-spacing($space-2xl, $space-3xl);
+}
+
+.catalog__toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  margin-bottom: $space-xl;
+}
+
+.catalog__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2xs;
+}
+
+.catalog__utility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+}
+
+.catalog__search {
+  position: relative;
+  flex: 1;
+  min-width: min(100%, #{rem(260)});
+
+  svg {
+    position: absolute;
+    left: rem(14);
+    top: 50%;
+    transform: translateY(-50%);
+    width: rem(16);
+    height: rem(16);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .input {
+    padding-left: rem(42);
+  }
+}
+
+.catalog__sort {
+  display: flex;
+  align-items: center;
+  gap: $space-2xs;
+  font-size: $text-sm;
+  color: var(--color-text-muted);
+
+  .select {
+    width: auto;
+    min-width: rem(180);
+  }
+}
+
+.catalog__count {
+  font-size: $text-sm;
+  color: var(--color-text-muted);
+}
+
+.catalog__grid {
+  @include auto-grid(rem(280), $space-lg);
+}
+
+// =============================================================================
+// Detail paket
+// =============================================================================
+.product {
+  background: var(--color-porcelain-100);
+
+  @include section-spacing($space-2xl, $space-3xl);
+}
+
+.product__layout {
+  display: grid;
+  gap: $space-xl;
+
+  @include from('lg') {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: $space-2xl;
+    align-items: start;
+  }
+}
+
+.product__gallery {
+  position: relative;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background: var(--base, #{$color-ink-800});
+  box-shadow: $shadow-md;
+
+  @include from('lg') {
+    position: sticky;
+    top: calc(var(--header-height) + #{$space-md});
+  }
+}
+
+.product__image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.product__gallery-badges {
+  position: absolute;
+  top: $space-md;
+  left: $space-md;
+  display: flex;
+  gap: $space-3xs;
+  flex-wrap: wrap;
+}
+
+.product__gallery-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: $space-2xl $space-md $space-md;
+  background: linear-gradient(180deg, transparent, rgba(7, 11, 22, 0.88));
+  color: $color-porcelain-50;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3xs;
+}
+
+.product__panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.product__title {
+  font-family: $font-display;
+  font-size: $display-md;
+  font-weight: $font-weight-semibold;
+  line-height: $leading-tight;
+  letter-spacing: $tracking-tight;
+}
+
+.product__price {
+  display: flex;
+  align-items: baseline;
+  gap: $space-2xs;
+}
+
+.product__price-value {
+  font-family: $font-display;
+  font-size: $display-sm;
+  font-weight: $font-weight-semibold;
+  color: var(--color-text);
+}
+
+.product__price-unit {
+  font-size: $text-sm;
+  color: var(--color-text-muted);
+}
+
+.product__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm $space-lg;
+  padding-block: $space-sm;
+  border-block: 1px solid rgba(22, 32, 58, 0.12);
+}
+
+.product__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: rem(2);
+}
+
+.product__meta-label {
+  font-size: rem(10);
+  letter-spacing: $tracking-wide;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.product__meta-value {
+  font-weight: $font-weight-semibold;
+  font-size: $text-sm;
+}
+
+.product__care {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+}
+
+.product__care-item {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-2xs;
+  font-size: $text-sm;
+  line-height: $leading-normal;
+  color: var(--color-text-muted);
+
+  svg {
+    width: rem(17);
+    height: rem(17);
+    flex-shrink: 0;
+    margin-top: rem(3);
+    color: $color-mint-500;
+  }
+}
+
+.product__addons {
+  display: grid;
+  gap: $space-2xs;
+}
+
+.product__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-sm;
+  padding-top: $space-xs;
+}
+
+.product__total {
+  display: flex;
+  flex-direction: column;
+  gap: rem(2);
+  padding: $space-sm $space-md;
+  border-radius: $radius-md;
+  background: var(--color-porcelain-200);
+  min-width: rem(180);
+}
+
+.product__total-label {
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+}
+
+.product__total-value {
+  font-family: $font-display;
+  font-size: $text-xl;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+}
+
+.product__related {
+  margin-top: $space-3xl;
+}
+
+.product__related-grid {
+  @include auto-grid(rem(260), $space-lg);
+}

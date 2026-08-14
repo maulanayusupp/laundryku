@@ -1,0 +1,316 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Halaman konten: tentang, kontak, FAQ, dan dokumen kepatuhan.
+// =============================================================================
+.content-page {
+  background: var(--color-porcelain-100);
+
+  @include section-spacing($space-2xl, $space-3xl);
+}
+
+.content-page__inner {
+  @include container;
+}
+
+// -- Tata letak dokumen legal dengan daftar isi lengket ----------------------
+.legal-layout {
+  display: grid;
+  gap: $space-xl;
+
+  @include from('lg') {
+    grid-template-columns: rem(260) minmax(0, 1fr);
+    gap: $space-2xl;
+    align-items: start;
+  }
+}
+
+.legal-toc {
+  display: none;
+
+  @include from('lg') {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2xs;
+    position: sticky;
+    top: calc(var(--header-height) + #{$space-md});
+    padding: $space-md;
+    border-radius: $radius-md;
+    background: var(--color-porcelain-50);
+    border: 1px solid rgba(22, 32, 58, 0.08);
+  }
+}
+
+.legal-toc__title {
+  @include eyebrow($color-gold-500);
+
+  margin-bottom: $space-2xs;
+}
+
+.legal-toc__link {
+  font-size: $text-sm;
+  color: var(--color-text-muted);
+  padding: rem(5) rem(8);
+  border-radius: $radius-xs;
+  transition: background-color $duration-fast $ease-out-soft, color $duration-fast $ease-out-soft;
+
+  @include focus-ring;
+
+  &:hover {
+    background: var(--color-porcelain-200);
+    color: var(--color-text);
+  }
+}
+
+.legal-body {
+  padding: $space-xl;
+  border-radius: $radius-lg;
+  background: var(--color-porcelain-50);
+  border: 1px solid rgba(22, 32, 58, 0.08);
+
+  @include until('sm') {
+    padding: $space-md;
+  }
+}
+
+.legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  padding-bottom: $space-md;
+  margin-bottom: $space-md;
+  border-bottom: 1px solid rgba(22, 32, 58, 0.1);
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+}
+
+.legal-section {
+  scroll-margin-top: calc(var(--header-height) + #{$space-lg});
+
+  & + & {
+    margin-top: $space-xl;
+  }
+}
+
+// -- Tentang kami ------------------------------------------------------------
+.about-story {
+  display: grid;
+  gap: $space-xl;
+  align-items: center;
+
+  @include from('lg') {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: $space-2xl;
+  }
+}
+
+.about-story--reverse {
+  @include from('lg') {
+    .about-story__media {
+      order: -1;
+    }
+  }
+}
+
+.about-story__media {
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+  background: $color-ink-800;
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+
+.about-values {
+  @include auto-grid(rem(260), $space-lg);
+}
+
+.value-card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+  padding: $space-lg;
+  border-radius: $radius-lg;
+  background: var(--color-porcelain-50);
+  border: 1px solid rgba(22, 32, 58, 0.08);
+  transition: transform $duration-base $ease-out-soft, border-color $duration-base $ease-out-soft;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(216, 179, 106, 0.5);
+  }
+}
+
+.value-card__icon {
+  width: rem(44);
+  height: rem(44);
+  border-radius: $radius-md;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, rgba(216, 179, 106, 0.2), rgba(99, 230, 190, 0.16));
+  color: $color-ink-800;
+  margin-bottom: $space-2xs;
+
+  svg {
+    width: rem(22);
+    height: rem(22);
+  }
+}
+
+.value-card__title {
+  font-family: $font-display;
+  font-size: $text-lg;
+  font-weight: $font-weight-semibold;
+}
+
+.value-card__text {
+  font-size: $text-sm;
+  line-height: $leading-relaxed;
+  color: var(--color-text-muted);
+}
+
+// -- Kontak ------------------------------------------------------------------
+.contact-layout {
+  display: grid;
+  gap: $space-xl;
+
+  @include from('lg') {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: $space-2xl;
+    align-items: start;
+  }
+}
+
+.contact-panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  padding: $space-xl;
+  border-radius: $radius-lg;
+  background: $color-ink-800;
+  color: $color-porcelain-100;
+}
+
+.contact-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.contact-panel__item {
+  display: flex;
+  gap: $space-sm;
+  align-items: flex-start;
+}
+
+.contact-panel__icon {
+  width: rem(40);
+  height: rem(40);
+  flex-shrink: 0;
+  border-radius: $radius-sm;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  color: $color-gold-300;
+
+  svg {
+    width: rem(18);
+    height: rem(18);
+  }
+}
+
+.contact-panel__label {
+  font-size: $text-xs;
+  letter-spacing: $tracking-wide;
+  text-transform: uppercase;
+  color: $color-text-light-muted;
+}
+
+.contact-panel__value {
+  font-size: $text-md;
+  color: $color-porcelain-50;
+  word-break: break-word;
+
+  a {
+    transition: color $duration-fast $ease-out-soft;
+
+    @include focus-ring;
+
+    &:hover {
+      color: $color-gold-300;
+    }
+  }
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding: $space-xl;
+  border-radius: $radius-lg;
+  background: var(--color-porcelain-50);
+  border: 1px solid rgba(22, 32, 58, 0.08);
+
+  @include until('sm') {
+    padding: $space-md;
+  }
+}
+
+// -- FAQ ---------------------------------------------------------------------
+.faq-page__layout {
+  display: grid;
+  gap: $space-xl;
+
+  @include from('lg') {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: $space-2xl;
+    align-items: start;
+  }
+}
+
+.faq-page__aside {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+
+  @include from('lg') {
+    position: sticky;
+    top: calc(var(--header-height) + #{$space-md});
+  }
+}
+
+// -- Halaman error -----------------------------------------------------------
+.error-page {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-ink-900;
+  color: $color-porcelain-50;
+  padding: $space-2xl $gutter;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.error-page__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-md;
+  max-width: rem(560);
+}
+
+.error-page__code {
+  font-family: $font-display;
+  font-size: fluid(72, 160);
+  line-height: 0.85;
+
+  @include gradient-text($color-gold-300, $color-mint-400);
+}

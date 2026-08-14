@@ -1,0 +1,637 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// HERO
+// =============================================================================
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-height) + #{$space-xl});
+  padding-bottom: $space-2xl;
+  background: $color-ink-900;
+  color: $color-porcelain-50;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.4;
+  animation: drift 18s $ease-in-out-soft infinite;
+}
+
+.hero__orb--gold {
+  width: rem(520);
+  height: rem(520);
+  background: radial-gradient(circle, $color-gold-400, transparent 68%);
+  top: -12%;
+  right: -8%;
+}
+
+.hero__orb--mint {
+  width: rem(460);
+  height: rem(460);
+  background: radial-gradient(circle, $color-mint-400, transparent 68%);
+  bottom: -18%;
+  left: -10%;
+  animation-delay: -6s;
+}
+
+.hero__orb--blush {
+  width: rem(360);
+  height: rem(360);
+  background: radial-gradient(circle, $color-blush-400, transparent 70%);
+  top: 40%;
+  left: 42%;
+  opacity: 0.22;
+  animation-delay: -11s;
+}
+
+/// Garis kisi halus yang memberi kesan "atelier".
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: rem(88) rem(88);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 78%);
+}
+
+.hero__inner {
+  @include container($container-wide);
+
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: $space-2xl;
+  align-items: center;
+
+  @include from('lg') {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: $space-3xl;
+  }
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  max-width: rem(620);
+}
+
+.hero__title {
+  font-family: $font-display;
+  font-size: $display-xl;
+  font-weight: $font-weight-semibold;
+  line-height: 0.98;
+  letter-spacing: $tracking-tight;
+  text-wrap: balance;
+}
+
+.hero__title-line {
+  display: block;
+}
+
+.hero__title-italic {
+  font-style: italic;
+  font-weight: $font-weight-light;
+
+  @include gradient-text($color-gold-300, $color-mint-400);
+}
+
+.hero__lede {
+  font-size: $text-lg;
+  line-height: $leading-relaxed;
+  color: $color-text-light-muted;
+  max-width: rem(520);
+  text-wrap: pretty;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+  margin-top: $space-2xs;
+}
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-md;
+  margin-top: $space-lg;
+  padding-top: $space-lg;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  @include from('sm') {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hero__fact-value {
+  font-family: $font-display;
+  font-size: $display-sm;
+  line-height: 1;
+  color: $color-gold-300;
+}
+
+.hero__fact-label {
+  font-size: $text-xs;
+  color: $color-text-light-muted;
+  margin-top: $space-3xs;
+  line-height: $leading-snug;
+}
+
+// -- Tumpukan kartu di sisi kanan hero --------------------------------------
+.hero__visual {
+  position: relative;
+  display: none;
+
+  @include from('lg') {
+    display: block;
+    aspect-ratio: 1 / 1.05;
+  }
+}
+
+.hero__stack {
+  position: absolute;
+  inset: 0;
+  perspective: rem(1200);
+}
+
+.hero__card {
+  position: absolute;
+  width: 58%;
+  aspect-ratio: 4 / 5;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-lg;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform $duration-slow $ease-out-soft;
+  will-change: transform;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// Offset paralaks dibaca dari custom property `--px` / `--py` yang ditulis
+// komponen HeroSection saat kursor bergerak. Tiap lapis diberi bobot berbeda
+// supaya terasa punya kedalaman.
+.hero__card--back {
+  top: 2%;
+  right: 0;
+  transform: rotate(7deg) translate3d(calc(var(--px, 0) * 18px), calc(var(--py, 0) * 12px), 0);
+}
+
+.hero__card--mid {
+  top: 20%;
+  left: 22%;
+  transform: rotate(-3deg) translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -8px), 0);
+}
+
+.hero__card--front {
+  bottom: 0;
+  left: 0;
+  transform: rotate(-9deg) translate3d(calc(var(--px, 0) * 26px), calc(var(--py, 0) * 18px), 0);
+  width: 54%;
+}
+
+.hero__card-label {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: $space-md $space-sm $space-sm;
+  background: linear-gradient(180deg, transparent, rgba(7, 11, 22, 0.85));
+  font-family: $font-display;
+  font-size: $text-md;
+  color: $color-porcelain-50;
+}
+
+/// Cakram berputar dengan teks melingkar — aksen khas halaman.
+.hero__seal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: rem(124);
+  height: rem(124);
+  animation: spin-slow 26s linear infinite;
+  opacity: 0.9;
+
+  text {
+    font-family: $font-body;
+    font-size: rem(11);
+    letter-spacing: rem(2.6);
+    fill: $color-gold-300;
+    text-transform: uppercase;
+  }
+}
+
+.hero__scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: $space-md;
+  transform: translateX(-50%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2xs;
+  font-size: rem(10);
+  letter-spacing: $tracking-widest;
+  text-transform: uppercase;
+  color: $color-text-light-muted;
+
+  @include from('md') {
+    display: flex;
+  }
+
+  &::after {
+    content: '';
+    width: 1px;
+    height: rem(46);
+    background: linear-gradient(180deg, $color-gold-400, transparent);
+    animation: float-soft 2.6s $ease-in-out-soft infinite;
+  }
+}
+
+// =============================================================================
+// Section pembuka bergaya editorial
+// =============================================================================
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  max-width: rem(680);
+  margin-bottom: $space-2xl;
+}
+
+.section-head--center {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.section-head--split {
+  @include from('md') {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: none;
+    gap: $space-xl;
+  }
+}
+
+.section-head__title {
+  font-family: $font-display;
+  font-size: $display-md;
+  font-weight: $font-weight-semibold;
+  line-height: $leading-tight;
+  letter-spacing: $tracking-tight;
+  text-wrap: balance;
+}
+
+.section-head__text {
+  font-size: $text-md;
+  line-height: $leading-relaxed;
+  color: var(--color-text-muted);
+  max-width: rem(520);
+  text-wrap: pretty;
+}
+
+// =============================================================================
+// Deretan janji layanan (bento gelap)
+// =============================================================================
+.promise {
+  background: $color-ink-800;
+  color: $color-porcelain-100;
+
+  @include section-spacing;
+}
+
+// =============================================================================
+// Katalog pilihan di beranda
+// =============================================================================
+.signature {
+  background: var(--color-porcelain-100);
+
+  @include section-spacing;
+}
+
+.signature__grid {
+  @include auto-grid(rem(288), $space-lg);
+}
+
+.signature__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: $space-2xl;
+}
+
+// =============================================================================
+// Laboratorium aroma — pemilih interaktif
+// =============================================================================
+.fragrance-lab {
+  position: relative;
+  background: $color-ink-900;
+  color: $color-porcelain-50;
+  overflow: hidden;
+
+  @include section-spacing;
+}
+
+.fragrance-lab__aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: rem(720);
+  height: rem(720);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.28;
+  background: radial-gradient(circle, var(--accent), transparent 65%);
+  transition: background $duration-slow $ease-out-soft;
+  pointer-events: none;
+}
+
+.fragrance-lab__inner {
+  @include container;
+
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: $space-2xl;
+
+  @include from('lg') {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+}
+
+.fragrance-lab__dial {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: rem(420);
+  margin-inline: auto;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.fragrance-lab__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.fragrance-lab__ring--inner {
+  inset: 14%;
+  border-color: rgba(216, 179, 106, 0.28);
+}
+
+.fragrance-lab__ring--pulse {
+  inset: 24%;
+  border-color: var(--accent);
+  animation: pulse-ring 3.2s $ease-out-soft infinite;
+}
+
+.fragrance-lab__core {
+  position: relative;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--accent), rgba(7, 11, 22, 0.9) 78%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: $space-sm;
+  transition: background $duration-slow $ease-out-soft;
+}
+
+.fragrance-lab__core-name {
+  font-family: $font-display;
+  font-size: $text-lg;
+  line-height: $leading-snug;
+  color: $color-ink-900;
+  font-weight: $font-weight-semibold;
+}
+
+.fragrance-lab__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2xs;
+}
+
+.fragrance-lab__note {
+  font-size: $text-md;
+  line-height: $leading-relaxed;
+  color: $color-text-light-muted;
+  min-height: rem(84);
+}
+
+.fragrance-lab__content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+// =============================================================================
+// Kalkulator estimasi
+// =============================================================================
+.estimator {
+  background: var(--color-porcelain-100);
+
+  @include section-spacing;
+}
+
+.estimator__panel {
+  display: grid;
+  gap: $space-xl;
+  padding: $space-xl;
+  border-radius: $radius-xl;
+  background: var(--color-porcelain-50);
+  border: 1px solid rgba(22, 32, 58, 0.08);
+  box-shadow: $shadow-md;
+
+  @include from('lg') {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: $space-2xl;
+    padding: $space-2xl;
+  }
+}
+
+.estimator__controls {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.estimator__result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: $space-sm;
+  padding: $space-lg;
+  border-radius: $radius-lg;
+  background: $color-ink-800;
+  color: $color-porcelain-50;
+}
+
+.estimator__amount {
+  font-family: $font-display;
+  font-size: $display-lg;
+  line-height: 1;
+  color: $color-gold-300;
+  font-variant-numeric: tabular-nums;
+}
+
+.estimator__breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3xs;
+  font-size: $text-sm;
+  color: $color-text-light-muted;
+}
+
+.estimator__disclaimer {
+  font-size: $text-xs;
+  color: $color-text-light-muted;
+  line-height: $leading-normal;
+  padding-top: $space-2xs;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+// -- Slider kuantitas --------------------------------------------------------
+.range {
+  width: 100%;
+  appearance: none;
+  height: rem(6);
+  border-radius: $radius-pill;
+  background: linear-gradient(90deg, $color-gold-400 var(--range-progress, 40%), rgba(22, 32, 58, 0.12) var(--range-progress, 40%));
+
+  @include focus-ring;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: rem(24);
+    height: rem(24);
+    border-radius: 50%;
+    background: $color-ink-800;
+    border: 3px solid $color-porcelain-50;
+    box-shadow: $shadow-sm;
+    cursor: grab;
+  }
+
+  &::-moz-range-thumb {
+    width: rem(24);
+    height: rem(24);
+    border-radius: 50%;
+    background: $color-ink-800;
+    border: 3px solid $color-porcelain-50;
+    box-shadow: $shadow-sm;
+    cursor: grab;
+  }
+}
+
+.range-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: $space-sm;
+  margin-bottom: $space-2xs;
+}
+
+.range-head__value {
+  font-family: $font-display;
+  font-size: $text-xl;
+  font-weight: $font-weight-semibold;
+}
+
+// =============================================================================
+// Proses
+// =============================================================================
+.process {
+  background: var(--color-porcelain-50);
+
+  @include section-spacing;
+}
+
+// =============================================================================
+// Cakupan & FAQ
+// =============================================================================
+.faq-home {
+  background: var(--color-porcelain-100);
+
+  @include section-spacing;
+}
+
+.faq-home__inner {
+  @include container;
+
+  display: grid;
+  gap: $space-2xl;
+
+  @include from('lg') {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: $space-3xl;
+  }
+}
+
+// =============================================================================
+// Pita CTA penutup
+// =============================================================================
+.cta-band {
+  position: relative;
+  background: linear-gradient(140deg, $color-ink-800, $color-ink-600);
+  color: $color-porcelain-50;
+  overflow: hidden;
+
+  @include section-spacing($space-3xl, $space-3xl);
+}
+
+.cta-band__inner {
+  @include container;
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-md;
+}
+
+.cta-band__title {
+  font-family: $font-display;
+  font-size: $display-lg;
+  line-height: $leading-tight;
+  letter-spacing: $tracking-tight;
+  max-width: rem(760);
+  text-wrap: balance;
+}
+
+.cta-band__glow {
+  position: absolute;
+  width: rem(680);
+  height: rem(680);
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.22;
+  background: radial-gradient(circle, $color-gold-400, transparent 68%);
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}

@@ -1,0 +1,315 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Form — input, select, textarea, checkbox, radio kartu, dan pesan error.
+// =============================================================================
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+}
+
+.field__label {
+  font-size: $text-sm;
+  font-weight: $font-weight-semibold;
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3xs;
+}
+
+.field__required {
+  color: $color-danger;
+}
+
+.field__hint {
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: $space-3xs;
+  font-size: $text-xs;
+  font-weight: $font-weight-medium;
+  color: $color-danger;
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: rem(13) rem(16);
+  border: 1px solid rgba(22, 32, 58, 0.16);
+  border-radius: $radius-sm;
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-size: $text-sm;
+  line-height: 1.5;
+  transition:
+    border-color $duration-base $ease-out-soft,
+    box-shadow $duration-base $ease-out-soft;
+
+  &::placeholder {
+    color: rgba(92, 103, 133, 0.7);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: rgba(22, 32, 58, 0.3);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-mint-500;
+    box-shadow: 0 0 0 3px rgba(47, 191, 151, 0.18);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &.has-error {
+    border-color: $color-danger;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.18);
+    }
+  }
+}
+
+.textarea {
+  min-height: rem(140);
+  resize: vertical;
+}
+
+.select {
+  appearance: none;
+  padding-right: rem(44);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c6785' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right rem(16) center;
+  background-size: rem(16);
+}
+
+// -- Checkbox ----------------------------------------------------------------
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-xs;
+  cursor: pointer;
+  font-size: $text-sm;
+  line-height: $leading-normal;
+  color: var(--color-text-muted);
+}
+
+.checkbox__input {
+  appearance: none;
+  flex-shrink: 0;
+  width: rem(20);
+  height: rem(20);
+  margin-top: rem(2);
+  border: 1px solid rgba(22, 32, 58, 0.28);
+  border-radius: $radius-xs;
+  background: var(--color-surface-raised);
+  display: grid;
+  place-items: center;
+  transition: background-color $duration-fast $ease-out-soft, border-color $duration-fast $ease-out-soft;
+
+  @include focus-ring;
+
+  &::after {
+    content: '';
+    width: rem(10);
+    height: rem(6);
+    border-left: 2px solid $color-ink-900;
+    border-bottom: 2px solid $color-ink-900;
+    transform: rotate(-45deg) scale(0);
+    transition: transform $duration-fast $ease-spring;
+  }
+
+  &:checked {
+    background: $color-mint-400;
+    border-color: $color-mint-500;
+
+    &::after {
+      transform: rotate(-45deg) scale(1);
+    }
+  }
+}
+
+// -- Kartu pilihan (radio besar) --------------------------------------------
+.option-card {
+  position: relative;
+  display: flex;
+  gap: $space-sm;
+  align-items: flex-start;
+  padding: $space-sm;
+  border: 1px solid rgba(22, 32, 58, 0.14);
+  border-radius: $radius-md;
+  background: var(--color-surface-raised);
+  cursor: pointer;
+  transition:
+    border-color $duration-base $ease-out-soft,
+    box-shadow $duration-base $ease-out-soft,
+    transform $duration-fast $ease-out-soft;
+
+  &:hover {
+    border-color: rgba(216, 179, 106, 0.6);
+    transform: translateY(-2px);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid $color-mint-400;
+    outline-offset: 3px;
+  }
+
+  &:has(input:checked) {
+    border-color: $color-ink-800;
+    box-shadow: 0 0 0 1px $color-ink-800, $shadow-sm;
+  }
+}
+
+.option-card__input {
+  appearance: none;
+  flex-shrink: 0;
+  width: rem(20);
+  height: rem(20);
+  margin-top: rem(2);
+  border: 1px solid rgba(22, 32, 58, 0.3);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: border-color $duration-fast $ease-out-soft;
+
+  &::after {
+    content: '';
+    width: rem(10);
+    height: rem(10);
+    border-radius: 50%;
+    background: $color-ink-800;
+    transform: scale(0);
+    transition: transform $duration-fast $ease-spring;
+  }
+
+  &:checked {
+    border-color: $color-ink-800;
+
+    &::after {
+      transform: scale(1);
+    }
+  }
+}
+
+.option-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3xs;
+  flex: 1;
+  min-width: 0;
+}
+
+.option-card__title {
+  font-weight: $font-weight-semibold;
+  font-size: $text-sm;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: $space-xs;
+}
+
+.option-card__price {
+  font-family: $font-display;
+  font-weight: $font-weight-semibold;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.option-card__description {
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+  line-height: $leading-normal;
+}
+
+// -- Grup & baris form -------------------------------------------------------
+.form-grid {
+  display: grid;
+  gap: $space-md;
+
+  @include from('sm') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form-grid__full {
+  grid-column: 1 / -1;
+}
+
+.fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.fieldset__legend {
+  @include eyebrow($color-gold-500);
+
+  padding: 0;
+  margin-bottom: $space-2xs;
+}
+
+// -- Pemilih kuantitas -------------------------------------------------------
+.quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2xs;
+  padding: rem(4);
+  border: 1px solid rgba(22, 32, 58, 0.16);
+  border-radius: $radius-pill;
+  background: var(--color-surface-raised);
+}
+
+.quantity__btn {
+  width: rem(34);
+  height: rem(34);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--color-text);
+  transition: background-color $duration-fast $ease-out-soft, color $duration-fast $ease-out-soft;
+
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    background: $color-ink-800;
+    color: $color-porcelain-50;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: rem(15);
+    height: rem(15);
+  }
+}
+
+.quantity__value {
+  min-width: rem(52);
+  text-align: center;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  font-size: $text-sm;
+}
+
+.quantity__unit {
+  font-size: $text-xs;
+  color: var(--color-text-muted);
+  padding-right: $space-2xs;
+}

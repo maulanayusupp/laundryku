@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" width="900" height="1125" role="img">
+  <defs>
+    <linearGradient id="bg-cotton-cloud" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D3A5F"/>
+      <stop offset="55%" stop-color="#4C7FB5"/>
+      <stop offset="100%" stop-color="#1D3A5F"/>
+    </linearGradient>
+    <radialGradient id="glow-cotton-cloud" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A9D3F2" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#A9D3F2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen-cotton-cloud" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F2F9FF" stop-opacity="0"/>
+      <stop offset="60%" stop-color="#F2F9FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F2F9FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain-cotton-cloud" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="834"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="900" height="1125" fill="url(#bg-cotton-cloud)"/>
+  <ellipse cx="644.91" cy="682.07" rx="307.08" ry="311.26" fill="url(#glow-cotton-cloud)" opacity="0.46"/><ellipse cx="35.93" cy="115.91" rx="352.6" ry="318.84" fill="url(#glow-cotton-cloud)" opacity="0.57"/><ellipse cx="579.78" cy="649.56" rx="434.51" ry="420.32" fill="url(#glow-cotton-cloud)" opacity="0.37"/>
+  <g><path d="M-40 108.18 C 252.00000000000003 41.96, 648 174.4, 940 81.69" fill="none" stroke="#A9D3F2" stroke-opacity="0.54" stroke-width="6.88" stroke-linecap="round"/><path d="M-40 218.46 C 252.00000000000003 124.69, 648 312.23, 940 180.95" fill="none" stroke="#D7ECFF" stroke-opacity="0.4" stroke-width="17.54" stroke-linecap="round"/><path d="M-40 345.14 C 252.00000000000003 266.26, 648 424.02, 940 313.59" fill="none" stroke="#A9D3F2" stroke-opacity="0.28" stroke-width="15.48" stroke-linecap="round"/><path d="M-40 446.04 C 252.00000000000003 367.58, 648 524.5, 940 414.66" fill="none" stroke="#D7ECFF" stroke-opacity="0.37" stroke-width="16.19" stroke-linecap="round"/><path d="M-40 563.69 C 252.00000000000003 518.2, 648 609.18, 940 545.49" fill="none" stroke="#A9D3F2" stroke-opacity="0.27" stroke-width="12.16" stroke-linecap="round"/><path d="M-40 684 C 252.00000000000003 640.3, 648 727.7, 940 666.52" fill="none" stroke="#D7ECFF" stroke-opacity="0.43" stroke-width="21.58" stroke-linecap="round"/><path d="M-40 809.33 C 252.00000000000003 725.13, 648 893.53, 940 775.65" fill="none" stroke="#A9D3F2" stroke-opacity="0.52" stroke-width="11.78" stroke-linecap="round"/><path d="M-40 928.3 C 252.00000000000003 857.61, 648 998.99, 940 900.02" fill="none" stroke="#D7ECFF" stroke-opacity="0.25" stroke-width="18.57" stroke-linecap="round"/><path d="M-40 1050.57 C 252.00000000000003 973.03, 648 1128.11, 940 1019.55" fill="none" stroke="#A9D3F2" stroke-opacity="0.28" stroke-width="18.8" stroke-linecap="round"/></g>
+  <rect width="900" height="1125" fill="url(#sheen-cotton-cloud)"/>
+  <rect width="900" height="1125" filter="url(#grain-cotton-cloud)" opacity="0.07"/>
+  <rect x="26" y="26" width="848" height="1073" rx="34" fill="none" stroke="#F2F9FF" stroke-opacity="0.28" stroke-width="2"/>
+</svg>

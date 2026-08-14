@@ -1,0 +1,55 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// =============================================================================
+// Kelas tema warna.
+//
+// Kenapa lewat kelas, bukan `:style` di komponen? Karena aturan proyek melarang
+// CSS inline. Warna aksen tiap paket dan tiap aroma karena itu didefinisikan di
+// sini, lalu komponen cukup menempelkan kelas `pkg-theme--<slug>` atau
+// `scent-theme--<id>`.
+//
+// PENTING: palet di bawah harus tetap selaras dengan `scripts/generate-assets.mjs`
+// (pembuat ilustrasi paket). Bila salah satu diubah, ubah keduanya.
+// =============================================================================
+
+/// slug paket => (accent: warna aksen terang, base: warna dasar gelap)
+$package-themes: (
+  'vanilla-cashmere': (accent: #ffe6b8, base: #3a2718),
+  'citrus-sorbet': (accent: #ffd166, base: #7a3b05),
+  'lavender-milk': (accent: #d3c7ff, base: #2a2450),
+  'midnight-jasmine': (accent: #c9b6ff, base: #0b1120),
+  'royal-oud': (accent: #d8b36a, base: #2a1206),
+  'caramel-macchiato': (accent: #e3bd90, base: #2b1a10),
+  'rose-champagne': (accent: #f5c9d6, base: #3d1226),
+  'cotton-cloud': (accent: #d7ecff, base: #1d3a5f),
+  'honey-oat': (accent: #edcb7a, base: #3a2a08),
+  'matcha-mint': (accent: #a8f0cb, base: #123526),
+  'peach-blossom': (accent: #ffc9c2, base: #5a2437),
+  'sea-salt-breeze': (accent: #8feaf2, base: #062c3a),
+);
+
+@each $slug, $theme in $package-themes {
+  .pkg-theme--#{$slug} {
+    --accent: #{map.get($theme, accent)};
+    --base: #{map.get($theme, base)};
+  }
+}
+
+/// id aroma => warna chip & aura pada "Ruang Aroma"
+$fragrance-themes: (
+  'cotton-fresh': #d7ecff,
+  'vanilla-musk': #ffe6b8,
+  'citrus-verbena': #ffd166,
+  'jasmine-night': #c9b6ff,
+  'matcha-mint': #a8f0cb,
+  'oud-amber': #d8b36a,
+  'fragrance-free': #e7edf7,
+);
+
+@each $id, $color in $fragrance-themes {
+  .scent-theme--#{$id} {
+    --accent: #{$color};
+    --chip-color: #{$color};
+  }
+}

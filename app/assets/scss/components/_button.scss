@@ -1,0 +1,194 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Tombol — dipakai oleh <BaseButton>. Varian dikontrol lewat modifier BEM.
+// =============================================================================
+.btn {
+  --btn-bg: #{$color-ink-800};
+  --btn-color: #{$color-porcelain-50};
+  --btn-border: transparent;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2xs;
+  padding: rem(14) rem(28);
+  border: 1px solid var(--btn-border);
+  border-radius: $radius-pill;
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  font-size: $text-sm;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform $duration-fast $ease-out-soft,
+    box-shadow $duration-base $ease-out-soft,
+    background-color $duration-base $ease-out-soft,
+    color $duration-base $ease-out-soft,
+    border-color $duration-base $ease-out-soft;
+
+  @include focus-ring;
+
+  // Kilau yang menyapu saat hover.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.28), transparent 80%);
+    transform: translateX(-120%);
+    transition: transform $duration-slow $ease-out-soft;
+  }
+
+  &:hover:not(:disabled)::before {
+    transform: translateX(120%);
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: $shadow-xs;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// -- Varian ------------------------------------------------------------------
+.btn--primary {
+  --btn-bg: linear-gradient(120deg, #{$color-gold-400}, #{$color-gold-300});
+  --btn-color: #{$color-ink-900};
+
+  box-shadow: 0 12px 30px rgba(216, 179, 106, 0.28);
+}
+
+.btn--mint {
+  --btn-bg: linear-gradient(120deg, #{$color-mint-500}, #{$color-mint-400});
+  --btn-color: #{$color-ink-900};
+
+  box-shadow: 0 12px 30px rgba(99, 230, 190, 0.26);
+}
+
+.btn--ink {
+  --btn-bg: #{$color-ink-800};
+  --btn-color: #{$color-porcelain-50};
+}
+
+.btn--outline {
+  --btn-bg: transparent;
+  --btn-color: #{$color-text-dark};
+  --btn-border: rgba(22, 32, 58, 0.24);
+
+  &:hover:not(:disabled) {
+    --btn-border: #{$color-gold-400};
+  }
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-color: currentColor;
+  --btn-border: transparent;
+
+  padding-inline: $space-sm;
+
+  &:hover:not(:disabled) {
+    --btn-bg: rgba(22, 32, 58, 0.06);
+
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+/// Varian untuk dipakai di atas latar gelap.
+.btn--on-dark {
+  --btn-color: #{$color-porcelain-50};
+  --btn-border: rgba(255, 255, 255, 0.24);
+  --btn-bg: rgba(255, 255, 255, 0.04);
+
+  &:hover:not(:disabled) {
+    --btn-border: #{$color-gold-400};
+    --btn-bg: rgba(255, 255, 255, 0.1);
+  }
+}
+
+// -- Ukuran ------------------------------------------------------------------
+.btn--sm {
+  padding: rem(9) rem(18);
+  font-size: $text-xs;
+}
+
+.btn--lg {
+  padding: rem(18) rem(38);
+  font-size: $text-base;
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.btn--icon {
+  padding: rem(12);
+  aspect-ratio: 1;
+}
+
+// -- Status memuat -----------------------------------------------------------
+.btn__spinner {
+  width: rem(16);
+  height: rem(16);
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin-slow 700ms linear infinite;
+}
+
+.btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2xs;
+}
+
+/// Tautan teks dengan garis bawah animatif.
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3xs;
+  font-weight: $font-weight-semibold;
+  font-size: $text-sm;
+  color: currentColor;
+
+  @include focus-ring;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform $duration-base $ease-out-soft;
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}

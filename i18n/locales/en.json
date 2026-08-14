@@ -1,0 +1,739 @@
+{
+  "brand": {
+    "name": "LaundryKu",
+    "tagline": "Laundry Atelier",
+    "promise": "Picked up, washed by fabric type, and scented the way you choose."
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Packages",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "compliance": "Compliance",
+    "cart": "Cart",
+    "menu": "Menu",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "skipToContent": "Skip to main content",
+    "language": "Language",
+    "switchToIndonesian": "Switch to Indonesian",
+    "switchToEnglish": "Switch to English"
+  },
+  "common": {
+    "orderNow": "Order Now",
+    "seeAllPackages": "See All Packages",
+    "viewDetail": "View Details",
+    "addToCart": "Add to Cart",
+    "adding": "Processing...",
+    "checkout": "Continue to Checkout",
+    "backToCatalog": "Back to Catalog",
+    "backToHome": "Back to Home",
+    "continueShopping": "Continue Shopping",
+    "learnMore": "Learn More",
+    "contactUs": "Contact Us",
+    "sending": "Sending...",
+    "send": "Send Message",
+    "close": "Close",
+    "remove": "Remove",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "quantity": "Quantity",
+    "from": "From",
+    "free": "Free",
+    "optional": "optional",
+    "required": "required",
+    "backToTop": "Back to top",
+    "loading": "Loading...",
+    "search": "Search",
+    "readDocument": "Read document",
+    "lastUpdated": "Last updated",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "address": "Address",
+    "hours": "Opening hours",
+    "notAvailableYet": "Not available yet"
+  },
+  "catalog": {
+    "title": "Signature Packages",
+    "units": {
+      "kg": "kilogram",
+      "pcs": "piece",
+      "pair": "pair",
+      "sqm": "square metre"
+    },
+    "unitsShort": {
+      "kg": "kg",
+      "pcs": "pc",
+      "pair": "pair",
+      "sqm": "m²"
+    },
+    "turnaround": {
+      "hour": "Ready in about {count} hours",
+      "day": "Ready in about {count} days"
+    },
+    "minOrder": "Minimum {count} {unit}",
+    "badges": {
+      "bestseller": "Most Ordered",
+      "express": "Express",
+      "new": "New",
+      "eco": "Gentler Process"
+    },
+    "categories": {
+      "all": { "name": "All Packages", "description": "Twelve signature packages, from everyday loads to specialist care." },
+      "everyday": { "name": "Everyday", "description": "Wash-by-weight for routine household laundry." },
+      "premium": { "name": "Premium", "description": "Closer handling for formal wear and delicate fabrics." },
+      "home": { "name": "Home Textiles", "description": "Linens, bed covers, and living room rugs." },
+      "special": { "name": "Specialist Care", "description": "Items that need a different method from ordinary laundry." }
+    },
+    "fragrances": {
+      "cotton-fresh": { "name": "Cotton Fresh", "note": "Clean, neutral cotton scent — a safe choice for any garment." },
+      "vanilla-musk": { "name": "Vanilla Musk", "note": "Warm vanilla with soft musk: comforting, never overpowering." },
+      "citrus-verbena": { "name": "Citrus Verbena", "note": "Bright citrus and verbena, suited to daily and active wear." },
+      "jasmine-night": { "name": "Jasmine Night", "note": "Calm night jasmine that lingers gently on heavier fabrics." },
+      "matcha-mint": { "name": "Matcha Mint", "note": "Green tea and mint — a clean finish for activewear." },
+      "oud-amber": { "name": "Oud Amber", "note": "Warm oud and amber, used for traditional fabrics and formal wear." },
+      "fragrance-free": { "name": "Fragrance Free", "note": "No added perfume at all, for sensitive skin and baby clothes." }
+    },
+    "addOns": {
+      "title": "Add-on Services",
+      "subtitle": "Pick what you need — each is priced separately.",
+      "express-upgrade": { "name": "Faster Turnaround", "description": "Your order joins the priority lane, shortening the estimated completion time." },
+      "extra-press": { "name": "Extra Pressing", "description": "A second steam press for a crisper finish, ideal for work shirts." },
+      "antibacterial": { "name": "Antibacterial Rinse", "description": "An additional rinse using an antibacterial solution labelled safe for textiles." },
+      "double-fragrance": { "name": "Double Fragrance", "description": "A stronger fragrance dose so the scent stays noticeable after drying." },
+      "gift-packaging": { "name": "Gift Packaging", "description": "Packed in a box with ribbon and a note card — charged once per order." }
+    },
+    "packages": {
+      "vanilla-cashmere": {
+        "name": "Vanilla Cashmere",
+        "tagline": "Everyday wash-by-weight with a warm vanilla scent that settles softly into the fibres.",
+        "description": "Our staple package for daily clothing. Each customer's laundry runs in its own machine, dries at a moderate temperature so colours stay truer for longer, then comes back folded and repacked.",
+        "ideal": "T-shirts, casual shirts, cotton trousers, homewear",
+        "care": {
+          "0": "Washed separately per customer, never mixed with someone else's load",
+          "1": "pH-balanced detergent for cotton and linen",
+          "2": "Moderate drying temperature to protect colour",
+          "3": "Neatly folded and sealed in fresh packaging"
+        }
+      },
+      "citrus-sorbet": {
+        "name": "Citrus Sorbet",
+        "tagline": "In a hurry? Six hours, a fresh citrus finish, wearable again the same day.",
+        "description": "An express lane for short notice: a uniform needed tomorrow morning, or travel clothes you only got to tonight. Express slots are limited each day, so we confirm your schedule once the order arrives.",
+        "ideal": "Uniforms, workwear, travel clothing",
+        "care": {
+          "0": "Handled in a dedicated lane with a priority tag",
+          "1": "Batch volume is capped so timing stays realistic",
+          "2": "Faster drying with temperature kept under watch",
+          "3": "The six-hour estimate starts when the laundry reaches our facility"
+        }
+      },
+      "lavender-milk": {
+        "name": "Lavender Milk",
+        "tagline": "The most affordable wash–dry–fold for a household's weekly load.",
+        "description": "Our most economical package with a straightforward flow: wash, dry, fold. Ironing is not included, which keeps both the turnaround relaxed and the price the lowest in the catalog.",
+        "ideal": "Homewear, towels, weekly family laundry",
+        "care": {
+          "0": "Sorted into light and dark loads",
+          "1": "Gentle detergent, dosed to the weight of the load",
+          "2": "Folded by garment type so it is easy to put away",
+          "3": "Ironing not included — available as an add-on service"
+        }
+      },
+      "midnight-jasmine": {
+        "name": "Midnight Jasmine",
+        "tagline": "Washed and pressed properly, finished with a calm night jasmine scent.",
+        "description": "For clothes that need to look sharp when worn: office shirts, blouses, and tailored trousers. After washing, each piece is pressed individually and hung so the creases do not come back.",
+        "ideal": "Office shirts, blouses, tailored trousers",
+        "care": {
+          "0": "Pressed piece by piece, not in stacks",
+          "1": "Iron temperature matched to the garment care label",
+          "2": "Hung immediately after pressing to hold its shape",
+          "3": "Buttons and seams checked before return"
+        }
+      },
+      "royal-oud": {
+        "name": "Royal Oud",
+        "tagline": "Dry cleaning for batik, kebaya, and the traditional fabrics you care about.",
+        "description": "Traditional fabrics often do not survive an ordinary machine wash. This package uses dry cleaning plus hand attention on the vulnerable parts: beadwork, embroidery, and raw edges.",
+        "ideal": "Hand-drawn and stamped batik, kebaya, woven fabrics",
+        "care": {
+          "0": "Inspected and its condition recorded before processing",
+          "1": "Dry-clean method to reduce the risk of colour bleeding",
+          "2": "Beadwork and embroidery handled by hand",
+          "3": "Hung on padded hangers so the shoulders do not crease",
+          "4": "Returned in a protective garment cover"
+        }
+      },
+      "caramel-macchiato": {
+        "name": "Caramel Macchiato",
+        "tagline": "Care for suits, blazers, and workwear so the silhouette stays sharp.",
+        "description": "Suits and blazers have inner structure that loses shape easily when mishandled. This package focuses on spot cleaning, refreshing the fibres, and pressing over a form so shoulders and collars keep their line.",
+        "ideal": "Suits, blazers, waistcoats, work uniforms",
+        "care": {
+          "0": "Stains inspected and treated on the spot first",
+          "1": "Steam pressing with padding at the shoulders and collar",
+          "2": "Buttoned up before hanging",
+          "3": "Returned on a hanger inside a protective cover"
+        }
+      },
+      "rose-champagne": {
+        "name": "Rose Champagne",
+        "tagline": "Care for evening gowns and bridal kebaya, worked through by hand in stages.",
+        "description": "The most meticulous package in our catalog. The gown is checked seam by seam, cleaned in stages, and dried without a tumble dryer. Because the process is long, we confirm the timing and the likely outcome with you before starting.",
+        "ideal": "Evening gowns, bridal kebaya, beaded long dresses",
+        "care": {
+          "0": "Consultation and condition check before we accept the item",
+          "1": "Staged cleaning with hand attention throughout",
+          "2": "Dried without a tumble dryer",
+          "3": "Beads, lace, and embroidery handled separately",
+          "4": "Returned in a full-length garment bag"
+        }
+      },
+      "cotton-cloud": {
+        "name": "Cotton Cloud",
+        "tagline": "Bed covers, sheets, and blankets come back lofty and properly clean.",
+        "description": "Large bedding needs a large-capacity machine to rinse through completely. This package handles bed covers, sheets, and blankets per piece, with thorough drying so no dampness is left behind.",
+        "ideal": "Bed covers, sheets, blankets, pillowcases",
+        "care": {
+          "0": "Washed in a large-capacity machine so it rinses through",
+          "1": "Dried evenly, including the thicker seams",
+          "2": "Checked for residual dampness before folding",
+          "3": "Sealed in fresh packaging"
+        }
+      },
+      "honey-oat": {
+        "name": "Honey Oat",
+        "tagline": "Rug and carpet cleaning that reaches the deepest fibres.",
+        "description": "Carpets hold far more dust than they show. The process starts with dry vacuuming, then washing matched to the fibre type, followed by a long drying stage so it does not turn musty.",
+        "ideal": "Living room carpets, rugs, large mats",
+        "care": {
+          "0": "Dry vacuuming before any washing",
+          "1": "Washing method matched to the fibre type",
+          "2": "Staged drying to prevent musty odours",
+          "3": "Pile brushed back out before rolling"
+        }
+      },
+      "matcha-mint": {
+        "name": "Matcha Mint",
+        "tagline": "A deep clean for activewear — aimed at odour, not just fragrance.",
+        "description": "Synthetic sportswear tends to hold odour even after washing. This package adds a dedicated pre-soak before the main wash and skips fabric softener, which would otherwise coat the fibres.",
+        "ideal": "Jerseys, leggings, gym wear, running jackets",
+        "care": {
+          "0": "Pre-soak to loosen trapped odour",
+          "1": "No softener, so the fibres stay breathable",
+          "2": "Low-temperature drying for elastic fabrics",
+          "3": "Folded loosely rather than packed tight"
+        }
+      },
+      "peach-blossom": {
+        "name": "Peach Blossom",
+        "tagline": "Baby clothes washed separately with fragrance-free detergent.",
+        "description": "Infant skin reacts more readily to detergent residue and perfume. This package runs an empty rinse cycle first, uses fragrance-free detergent, and adds an extra rinse to reduce leftover soap.",
+        "ideal": "Baby clothes, swaddles, baby blankets, cloth nappies",
+        "care": {
+          "0": "Machine rinsed empty before use",
+          "1": "Fragrance-free detergent, no bleach",
+          "2": "An extra rinse cycle to reduce soap residue",
+          "3": "Dried separately from other loads",
+          "4": "Sealed in new packaging"
+        }
+      },
+      "sea-salt-breeze": {
+        "name": "Sea Salt Breeze",
+        "tagline": "Shoe and sneaker cleaning, done by hand part by part.",
+        "description": "Shoes are never machine washed here. Soles, uppers, and laces are handled separately with brushes and solutions matched to the material — canvas, synthetic leather, and suede each get different treatment.",
+        "ideal": "Canvas sneakers, running shoes, school shoes",
+        "care": {
+          "0": "Soles, uppers, and laces worked on separately",
+          "1": "Cleaning solution matched to the shoe material",
+          "2": "Air dried rather than exposed to direct heat",
+          "3": "Returned in a shoe bag"
+        }
+      }
+    },
+    "filters": {
+      "searchPlaceholder": "Search packages or scents...",
+      "sortLabel": "Sort by",
+      "sort": {
+        "recommended": "Recommended",
+        "price-asc": "Lowest price",
+        "price-desc": "Highest price",
+        "fastest": "Fastest turnaround"
+      },
+      "resultCount": "Showing {count} of {total} packages",
+      "emptyTitle": "No packages found",
+      "emptyText": "Try a different keyword or choose another category.",
+      "reset": "Reset filters"
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "Pickup Laundry Service with 12 Signature Packages",
+      "description": "LaundryKu offers pickup and delivery laundry with 12 signature packages: wash-by-weight, express, batik dry cleaning, shoe care, carpets, and evening gowns. You choose the scent."
+    },
+    "hero": {
+      "eyebrow": "Laundry Atelier",
+      "titleLine1": "Laundry done right,",
+      "titleLine2": "the scent is",
+      "titleItalic": "yours to choose",
+      "lede": "Twelve packages, each handled differently — from everyday wash-by-weight to evening gown care. We pick up, work to the fabric, and bring it back.",
+      "primaryCta": "Choose a Package",
+      "secondaryCta": "Estimate the Cost",
+      "facts": {
+        "packages": { "value": "12", "label": "Signature packages, each handled differently" },
+        "fragrances": { "value": "7", "label": "Scent options, including fragrance free" },
+        "express": { "value": "6 hrs", "label": "Fastest estimate via the express package" }
+      },
+      "seal": "Washed separately · Delivered back ·",
+      "scroll": "Scroll",
+      "cardLabels": {
+        "one": "Vanilla Cashmere",
+        "two": "Midnight Jasmine",
+        "three": "Sea Salt Breeze"
+      }
+    },
+    "marquee": {
+      "items": {
+        "0": "Scheduled pickup",
+        "1": "Washed separately per customer",
+        "2": "Seven scent options",
+        "3": "Dry cleaning for traditional fabrics",
+        "4": "Shoes cleaned by hand",
+        "5": "Transparent price estimates"
+      }
+    },
+    "promise": {
+      "eyebrow": "How we work",
+      "title": "What we promise, and what we cannot promise yet",
+      "text": "We would rather write the limits down as well. Clear expectations up front beat disappointment at the end.",
+      "items": {
+        "0": { "title": "Separated per customer", "text": "One customer's laundry never shares a machine with another's." },
+        "1": { "title": "Priced up front", "text": "You see an estimate before ordering. If the actual weight differs, we confirm with you before continuing." },
+        "2": { "title": "Handled by fabric type", "text": "Batik, shoes, and baby clothes each follow their own procedure — not one method for everything." },
+        "3": { "title": "Estimates, not guarantees", "text": "Turnaround times are estimates. Weather and queue length affect them, and we will tell you if we are running late." },
+        "4": { "title": "Stains do not always lift", "text": "We try our best, but not every stain can be removed completely. We will tell you before pushing a risky process." }
+      }
+    },
+    "signature": {
+      "eyebrow": "Signature Packages",
+      "title": "Twelve packages, twelve ways of handling",
+      "text": "Each package has its own workflow, detergent, and turnaround. Pick whichever fits what is actually in your laundry basket."
+    },
+    "fragranceLab": {
+      "eyebrow": "The Scent Room",
+      "title": "You pick the scent — we do not decide it for you",
+      "text": "Every package has a default scent, but you are free to change it at checkout. Including the option of no fragrance at all.",
+      "hint": "Tap any scent to read how it behaves."
+    },
+    "estimator": {
+      "eyebrow": "Quick Estimate",
+      "title": "Work out the likely cost before you order",
+      "text": "Drag the quantity and choose a package to see an estimate. This is an opening figure, not a final invoice.",
+      "packageLabel": "Package",
+      "quantityLabel": "Quantity",
+      "resultLabel": "Estimated cost",
+      "unitPrice": "Unit price",
+      "deliveryLine": "Pickup and delivery",
+      "freeDeliveryNote": "Pickup and delivery are free on orders from {amount}.",
+      "disclaimer": "This estimate uses catalog prices and the quantity you entered. The final total follows the weighing or inspection at our facility, and is confirmed with you before work starts.",
+      "cta": "Order this package"
+    },
+    "process": {
+      "eyebrow": "The flow",
+      "title": "Four steps, no surprises in the middle",
+      "steps": {
+        "0": { "title": "Order and schedule", "text": "Choose a package, a scent, and the pickup time you want — all on the website." },
+        "1": { "title": "Pickup", "text": "We collect from your address, weigh or count the items, and note their condition." },
+        "2": { "title": "Processing", "text": "Handled according to the package you chose. If we find something unexpected, we tell you first." },
+        "3": { "title": "Delivered back", "text": "Your laundry is packed, delivered on schedule, and payment is settled then." }
+      }
+    },
+    "faq": {
+      "eyebrow": "Common Questions",
+      "title": "What people ask us most",
+      "cta": "See all questions"
+    },
+    "cta": {
+      "title": "Ready to try your first package?",
+      "text": "Choose the package, set the scent, and book a pickup slot in a few minutes.",
+      "primary": "Browse the Catalog",
+      "secondary": "Ask First"
+    }
+  },
+  "services": {
+    "seo": {
+      "title": "Laundry Package Catalog",
+      "description": "Compare all 12 LaundryKu packages: wash-by-weight, 6-hour express, wash and press, batik dry cleaning, shoe care, carpets, linens, and evening gowns."
+    },
+    "head": {
+      "eyebrow": "Catalog",
+      "title": "Pick the package that matches your basket",
+      "text": "Prices, turnaround estimates, and handling steps are written out for every package so you can compare them yourself."
+    }
+  },
+  "product": {
+    "seo": {
+      "descriptionSuffix": "See the price, turnaround estimate, and how we handle it at LaundryKu."
+    },
+    "backLink": "All packages",
+    "howWeHandle": "How we handle it",
+    "idealFor": "Suited to",
+    "fragranceLabel": "Choose a scent",
+    "fragranceDefault": "Default scent for this package",
+    "turnaroundLabel": "Estimated turnaround",
+    "minOrderLabel": "Minimum order",
+    "categoryLabel": "Category",
+    "totalLabel": "Estimated total",
+    "addedToCart": "Added to cart",
+    "relatedTitle": "Other packages that might suit",
+    "priceNote": "Prices may change at any time. The final total follows the weighing or inspection at our facility."
+  },
+  "cart": {
+    "seo": {
+      "title": "Cart",
+      "description": "Review the laundry packages you selected before continuing to checkout."
+    },
+    "title": "Cart",
+    "drawerTitle": "Your cart",
+    "itemCount": "{count} items",
+    "emptyTitle": "Your cart is empty",
+    "emptyText": "Pick one of the twelve signature packages to get started.",
+    "summaryTitle": "Order summary",
+    "subtotal": "Subtotal",
+    "delivery": "Pickup and delivery",
+    "total": "Total",
+    "deliveryMethod": "Collection method",
+    "pickup": "Pick up from my address",
+    "dropoff": "I will drop it off myself",
+    "freeDeliveryHint": "Add {amount} more for free pickup and delivery.",
+    "freeDeliveryReached": "This order already qualifies for free pickup and delivery.",
+    "removeItem": "Remove this package from the cart",
+    "priceNote": "The total above is an estimate based on the quantity you entered.",
+    "clear": "Empty the cart",
+    "cleared": "Cart emptied"
+  },
+  "checkout": {
+    "seo": {
+      "title": "Checkout",
+      "description": "Complete your laundry order details and choose a pickup slot."
+    },
+    "title": "Complete your order",
+    "subtitle": "Fill in the details below. We will reach out on WhatsApp or by email to confirm your slot.",
+    "steps": {
+      "contact": "Your details",
+      "delivery": "Collection and delivery",
+      "schedule": "Schedule",
+      "payment": "Payment"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "phone": "Active WhatsApp number",
+      "phoneHint": "For example: 081234567890",
+      "email": "Email",
+      "emailHint": "Your order confirmation goes to this address.",
+      "address": "Full address",
+      "addressHint": "Add a landmark so the courier can find you more easily.",
+      "city": "City or regency",
+      "postalCode": "Postal code",
+      "notes": "Notes for us",
+      "notesHint": "For example: there is a stain on the white shirt collar, please check it first.",
+      "date": "Pickup date",
+      "slot": "Time window"
+    },
+    "delivery": {
+      "pickupTitle": "Pick up from my address",
+      "pickupText": "A courier comes at the slot you choose.",
+      "dropoffTitle": "I will drop it off myself",
+      "dropoffText": "No pickup and delivery fee applies.",
+      "addressRequiredNote": "An address is required when you choose pickup."
+    },
+    "payment": {
+      "codTitle": "Pay on delivery",
+      "codText": "Cash or transfer when your laundry is delivered back.",
+      "transferTitle": "Bank transfer",
+      "transferText": "Account details are sent once your order is confirmed.",
+      "onlineUnavailable": "Automatic online payment is not available yet. For now, payment is settled directly with our team."
+    },
+    "consent": "I have read and agree to the LaundryKu Terms and Conditions and Privacy Policy.",
+    "submit": "Send Order",
+    "submitting": "Sending your order...",
+    "emptyCartTitle": "Nothing to order yet",
+    "emptyCartText": "Add a package to your cart first.",
+    "scheduleNote": "We will reconfirm the slot you pick. If it is full, we will offer the nearest available time.",
+    "success": {
+      "seo": { "title": "Order Received", "description": "We have received your laundry order." },
+      "eyebrow": "Order received",
+      "title": "Thank you — your order is in",
+      "text": "We will contact you to confirm the schedule and the details of your laundry before pickup.",
+      "referenceLabel": "Order reference",
+      "saveNote": "Keep this reference handy when you talk to our team.",
+      "nextSteps": {
+        "0": { "title": "Confirmation", "text": "Our team reaches out on WhatsApp or by email to confirm the slot." },
+        "1": { "title": "Pickup", "text": "Your laundry is collected, weighed or counted, and its condition noted with you." },
+        "2": { "title": "Delivery", "text": "Once finished, your laundry comes back and payment is settled." }
+      },
+      "noOrder": "There is no order to show. This page was probably opened directly without going through checkout."
+    }
+  },
+  "about": {
+    "seo": {
+      "title": "About LaundryKu",
+      "description": "LaundryKu is a pickup laundry service that handles items by fabric type, with prices and procedures written out in the open."
+    },
+    "head": {
+      "eyebrow": "About Us",
+      "title": "A laundry business that chose to be transparent",
+      "text": "LaundryKu started from one simple principle: customers deserve to know what happens to their laundry, what it costs, and what we cannot promise."
+    },
+    "story": {
+      "title": "It began with the same complaints, over and over",
+      "paragraph1": "Mixed-up loads, t-shirts that turned dull, batik that bled after a single wash, and a bill that did not match the first estimate. These complaints kept repeating, and nearly all of them traced back to the same thing: a process nobody explained up front.",
+      "paragraph2": "LaundryKu was built to answer that. Every package has its procedure written plainly on its product page — including the parts we cannot promise, like an old stain that may never lift completely.",
+      "paragraph3": "We are still a young business. Some things are still being built, and we would rather say so openly than pretend to be bigger than we are."
+    },
+    "values": {
+      "title": "What we hold to",
+      "items": {
+        "0": { "title": "Open about price", "text": "Catalog prices and how we calculate them are on the website. If the weighing differs, we confirm before continuing." },
+        "1": { "title": "Open about limits", "text": "We write down what we cannot promise. No claims of perfect results for every fabric condition." },
+        "2": { "title": "Treatment by fabric", "text": "Twelve packages means twelve different procedures, not one method applied to everything." },
+        "3": { "title": "Only the data we need", "text": "We ask only for the details required to pick up, process, and deliver your order." }
+      }
+    },
+    "status": {
+      "title": "Where the business stands today",
+      "text": "For clarity, here is where LaundryKu actually stands as of the date this page was updated:",
+      "items": {
+        "0": "This website is our main ordering channel; incoming orders are confirmed manually by our team.",
+        "1": "Automatic online payment is not live — payment is settled on delivery or by bank transfer.",
+        "2": "Service areas, our facility address, and an operational phone number are being finalised and will be published on this page.",
+        "3": "We hold no third-party certification of any kind, and we do not claim to."
+      }
+    },
+    "contactCta": {
+      "title": "Something you want to ask first?",
+      "text": "Send your question through the contact page. We reply as quickly as we can.",
+      "cta": "Go to Contact"
+    }
+  },
+  "contact": {
+    "seo": {
+      "title": "Contact",
+      "description": "Get in touch with LaundryKu about packages, pricing, pickup schedules, or partnerships."
+    },
+    "head": {
+      "eyebrow": "Contact",
+      "title": "Let us talk",
+      "text": "Questions about a package, a request for special handling, or feedback — we read all of it."
+    },
+    "panel": {
+      "title": "Official channels",
+      "text": "Email is our official channel for now. Others will be added once they are actually available.",
+      "responseTitle": "Response time",
+      "responseText": "We aim to reply on working days. We do not yet promise a specific response time.",
+      "ownerLabel": "Responsible person",
+      "pendingNote": "We have not listed a phone number or facility address yet because both are still being finalised. We would rather not display information that is not settled."
+    },
+    "form": {
+      "title": "Send a message",
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "messageHint": "Tell us as much detail as you can so we can answer properly.",
+      "consent": "I agree that the details I submit will be processed to answer this enquiry, in line with the Privacy Policy.",
+      "successTitle": "Message sent",
+      "successText": "Thank you. We will reply to the email address you provided. Ticket number: {reference}",
+      "sendAnother": "Send another message"
+    }
+  },
+  "faq": {
+    "seo": {
+      "title": "Frequently Asked Questions",
+      "description": "Answers about ordering, pricing, turnaround, stain handling, and LaundryKu policies."
+    },
+    "head": {
+      "eyebrow": "FAQ",
+      "title": "Frequently asked questions",
+      "text": "If your question is not answered here, send it through the contact page."
+    },
+    "asideTitle": "Still have a question?",
+    "asideText": "We would much rather answer a question before you order than explain a problem afterwards.",
+    "items": {
+      "0": { "q": "How do I place an order?", "a": "Choose a package in the catalog, set the scent and any add-ons, then continue to checkout. Fill in your details and pickup schedule, and send the order. Our team will contact you to confirm." },
+      "1": { "q": "Are the prices on the website final?", "a": "Not yet. The website shows catalog prices per unit. The final total follows the weighing or inspection when we receive your laundry. If there is a difference, we confirm with you before continuing." },
+      "2": { "q": "How long does it take?", "a": "Each package has its own estimate, from around six hours for the express package to several days for specialist care. Those figures are estimates, not guarantees." },
+      "3": { "q": "Is my laundry mixed with other customers'?", "a": "No. Each customer's laundry is processed in its own machine." },
+      "4": { "q": "What if the stain does not come out?", "a": "We will tell you before pushing a process that risks damaging the fabric. Not every stain — especially an old one, or one that has been ironed over — can be removed completely." },
+      "5": { "q": "What happens if something is damaged or lost?", "a": "Report it within 2x24 hours of receiving your laundry, with photos and your order reference. The procedure and compensation limits are set out on the Claims Policy page." },
+      "6": { "q": "Which payment methods are available?", "a": "Payment is currently by cash or bank transfer on delivery. Automatic online payment on the website is not live yet." },
+      "7": { "q": "Can I ask for no fragrance?", "a": "Yes. Choose the Fragrance Free option when ordering. The baby clothing package uses it by default." },
+      "8": { "q": "Which areas do you serve?", "a": "Service areas are being finalised and will be published on the About page. In the meantime, send us your address through the contact page and we will check availability." },
+      "9": { "q": "How is my personal data used?", "a": "The details you enter are used to process your order and to contact you. The specifics are in the Privacy Policy." }
+    }
+  },
+  "compliance": {
+    "seo": {
+      "title": "Compliance and Legal Documents",
+      "description": "A summary of LaundryKu's compliance commitments alongside our terms, privacy, cookie, claims, and accessibility documents."
+    },
+    "head": {
+      "eyebrow": "Compliance",
+      "title": "Our documents and commitments",
+      "text": "Every term that governs an order placed on this website is gathered on one page so it is easy to trace."
+    },
+    "documentsTitle": "Documents",
+    "documents": {
+      "terms": { "title": "Terms and Conditions", "text": "Ordering rules, obligations on both sides, and limits of liability." },
+      "privacy": { "title": "Privacy Policy", "text": "What data we collect, what for, and how you can control it." },
+      "cookies": { "title": "Cookie Policy", "text": "The cookies and local storage this website uses." },
+      "refund": { "title": "Claims and Compensation Policy", "text": "What to do if something is damaged, lost, or comes back wrong." },
+      "accessibility": { "title": "Accessibility Statement", "text": "This website's accessibility efforts and its known limitations." }
+    },
+    "commitmentsTitle": "Operational commitments",
+    "commitments": {
+      "0": { "title": "Only the data we need", "text": "We collect only what is required to pick up, process, and deliver an order." },
+      "1": { "title": "No data selling", "text": "We do not sell or rent customer data to third parties." },
+      "2": { "title": "No hidden charges", "text": "Every cost component is shown before an order is submitted." },
+      "3": { "title": "Claims answered in writing", "text": "Every report of damage or loss receives a written reply by email." }
+    },
+    "statusTitle": "Where compliance stands today",
+    "statusText": "We note the unfinished parts so we do not look more prepared than we are:",
+    "statusItems": {
+      "0": "Our legal entity and business licence number are not listed yet because registration is still in progress. This page will be updated once they exist.",
+      "1": "This website does not process online payments, so it stores no card or bank account data.",
+      "2": "There has been no third-party audit or certification of our security practices, and we do not claim otherwise."
+    }
+  },
+  "legal": {
+    "tocTitle": "Contents",
+    "effectiveDate": "Effective from",
+    "contactLine": "Questions about this document can be sent to {email}.",
+    "backToCompliance": "All documents",
+    "terms": {
+      "seo": { "title": "Terms and Conditions", "description": "Terms governing use of the LaundryKu service and website, covering ordering, payment, and limits of liability." },
+      "title": "Terms and Conditions",
+      "intro": "This document governs use of the LaundryKu website and the laundry services ordered through it. By submitting an order, you are taken to have read and accepted the terms below.",
+      "sections": {
+        "0": { "title": "Definitions", "body": { "0": "\"We\" refers to LaundryKu, the laundry service operated by the responsible person named on the Contact page.", "1": "\"You\" or \"Customer\" refers to the party ordering services through this website.", "2": "\"Order\" means a service request submitted through the checkout form on this website." } },
+        "1": { "title": "Ordering and confirmation", "body": { "0": "An order submitted through the website is not yet final. It becomes binding once we confirm it by email or message.", "1": "We may decline or cancel an order where the item is beyond what we can handle, the address falls outside our service area, or the details provided cannot be verified.", "2": "The pickup slot you select is a preference. If it is unavailable, we will offer the nearest alternative." } },
+        "2": { "title": "Pricing and payment", "body": { "0": "Prices shown on the website are catalog prices per unit and may change at any time without prior notice.", "1": "The final total is calculated from the weighing or inspection carried out when we receive your laundry. If it differs from the estimate, we confirm with you before continuing.", "2": "Payment is currently made in cash or by bank transfer on delivery. This website does not yet process automatic online payments." } },
+        "3": { "title": "Customer obligations", "body": { "0": "Please make sure no valuables, money, documents, or electronic items are left inside the laundry. We are not responsible for such items.", "1": "Tell us about any delicate fabric, particular stain, or care instruction we should know about — ideally in the notes field when ordering.", "2": "The details you provide must be accurate and reachable, particularly your contact number and pickup address." } },
+        "4": { "title": "Service limitations", "body": { "0": "Turnaround times are estimates, not guarantees. Queue length, weather, and fabric condition can all affect them.", "1": "We do not guarantee that every stain can be removed. Old stains, stains that have been ironed over, and certain dyes may remain.", "2": "We are not responsible for damage arising from manufacturing defects in the fabric, fair wear and tear, or a care label that does not match the actual material." } },
+        "5": { "title": "Claims", "body": { "0": "The procedure for claims relating to damage, loss, or unsatisfactory results is set out in the Claims and Compensation Policy, which forms an inseparable part of this document." } },
+        "6": { "title": "Intellectual property", "body": { "0": "The name, logo, text, and illustrations on this website belong to LaundryKu unless stated otherwise. Commercial reuse requires written permission." } },
+        "7": { "title": "Changes to these terms", "body": { "0": "We may update this document at any time. The current version is always shown on this page along with its effective date. Orders already confirmed follow the terms in force at the time of confirmation." } },
+        "8": { "title": "Governing law", "body": { "0": "This document is governed by the laws of the Republic of Indonesia. Disputes will first be addressed through good-faith discussion." } }
+      }
+    },
+    "privacy": {
+      "seo": { "title": "Privacy Policy", "description": "How LaundryKu collects personal data, what it is used for, how long it is kept, and the rights you hold over it." },
+      "title": "Privacy Policy",
+      "intro": "This policy explains what personal data we collect through the LaundryKu website, what it is used for, and what rights you hold over it. It is written with reference to Indonesian Law No. 27 of 2022 on Personal Data Protection.",
+      "sections": {
+        "0": { "title": "Data controller", "body": { "0": "The data controller for this website is LaundryKu, represented by the responsible person named on the Contact page.", "1": "A registered legal entity is not listed yet because registration is still in progress. This page will be updated once it exists." } },
+        "1": { "title": "Data we collect", "body": { "0": "Data you enter yourself: name, phone number, email address, pickup address, city, postal code, and order notes.", "1": "Order data: the package selected, quantity, scent, add-ons, schedule, and chosen payment method.", "2": "Basic technical data stored on your own device: your cart contents and language preference. Details are in the Cookie Policy.", "3": "We do not collect credit card or bank account data through this website, because online payment is not active." } },
+        "2": { "title": "Purpose of use", "body": { "0": "To process, schedule, and deliver laundry orders.", "1": "To contact you about order confirmation, schedule changes, or findings on your laundry.", "2": "To answer enquiries sent through the contact form.", "3": "To keep order records as proof of transaction and as a basis for handling claims." } },
+        "3": { "title": "Basis for processing", "body": { "0": "Processing is carried out on the basis of performing the service agreement you requested, together with the consent you give when submitting a form." } },
+        "4": { "title": "Sharing of data", "body": { "0": "We do not sell, rent, or trade your personal data.", "1": "Data may be shared on a limited basis with couriers or operational partners assisting with pickup and delivery, only as far as needed to fulfil the order.", "2": "Data may be disclosed where required by law or by an official request from law enforcement." } },
+        "5": { "title": "Retention period", "body": { "0": "Order data is kept for as long as needed for service delivery, claim handling, and bookkeeping.", "1": "Messages sent through the contact form are kept for as long as needed to follow up on the enquiry.", "2": "You may request deletion at any time, so long as it does not conflict with other retention obligations." } },
+        "6": { "title": "Your rights", "body": { "0": "To request information about the personal data we hold about you.", "1": "To request correction of inaccurate data.", "2": "To request deletion or to withdraw consent.", "3": "To object to particular processing.", "4": "Requests can be sent to the email address below. We will follow up within a reasonable time." } },
+        "7": { "title": "Security", "body": { "0": "We take reasonable steps to keep data confidential, including limiting access to those who need it.", "1": "Please note that no method of transmitting data over the internet is entirely secure. We make no claim of absolute security and have not undergone a third-party security audit." } },
+        "8": { "title": "Children", "body": { "0": "This service is intended for adult users. We do not knowingly collect personal data from minors without parental or guardian consent." } },
+        "9": { "title": "Changes to this policy", "body": { "0": "This policy may be updated. The current effective date is always shown at the top of the page." } }
+      }
+    },
+    "cookies": {
+      "seo": { "title": "Cookie Policy", "description": "The cookies and local storage used by the LaundryKu website, and how to manage them." },
+      "title": "Cookie Policy",
+      "intro": "This page explains the cookies and local storage used by the LaundryKu website. We keep it to a minimum — only what makes the site work.",
+      "sections": {
+        "0": { "title": "What we use", "body": { "0": "A language preference cookie: remembers whether you chose Indonesian or English, so you do not reselect it every visit.", "1": "Local storage for the shopping cart: keeps your cart in your own browser so it survives a page reload. This data is not sent to our server until you submit an order." } },
+        "1": { "title": "What we do not use", "body": { "0": "This website sets no advertising cookies, cross-site trackers, or social media pixels.", "1": "We run no third-party analytics service as of the date of this document. If that changes, this page will be updated first." } },
+        "2": { "title": "How to manage it", "body": { "0": "You can clear cookies and local storage through your browser settings.", "1": "Clearing local storage empties your cart, and the language preference resets to Indonesian." } }
+      }
+    },
+    "refund": {
+      "seo": { "title": "Claims and Compensation Policy", "description": "How to raise a claim with LaundryKu for damage, loss, or laundry that comes back unsatisfactory." },
+      "title": "Claims and Compensation Policy",
+      "intro": "We try to handle every order carefully, but mistakes remain possible. This page explains what you can do when the result is not right.",
+      "sections": {
+        "0": { "title": "Reporting deadline", "body": { "0": "Report within 2x24 hours of receiving your laundry. After that window it becomes difficult for us to establish that the cause lies in our process.", "1": "Include your order reference, photos of the item's condition, and a short description of the problem." } },
+        "1": { "title": "Unsatisfactory results", "body": { "0": "If the laundry is not clean or not neat enough, we will redo it at no extra charge, provided the fabric can still take it.", "1": "Redo work is scheduled according to available queue capacity." } },
+        "2": { "title": "Damage", "body": { "0": "Where damage is shown to have come from our process, we will discuss compensation with you in writing.", "1": "The amount takes into account the item's age, its original condition, and its fair value at the time — not its original purchase price.", "2": "Compensation does not apply to damage caused by fabric defects, fair wear and tear, an inaccurate care label, or objects left inside the laundry." } },
+        "3": { "title": "Loss", "body": { "0": "If an item cannot be located, we will search for it first and report back on the outcome.", "1": "If it remains missing, compensation is discussed on the same basis as for damage." } },
+        "4": { "title": "Cancelling an order", "body": { "0": "An order can be cancelled at no cost as long as the laundry has not been collected.", "1": "Once processing has begun, cancellation is calculated according to the stage already completed." } },
+        "5": { "title": "How to submit a claim", "body": { "0": "Email the address below with a subject line beginning with the word CLAIM, attaching your order reference and photos.", "1": "We will reply in writing. Every claim is handled on the available evidence and discussed openly." } }
+      }
+    },
+    "accessibility": {
+      "seo": { "title": "Accessibility Statement", "description": "LaundryKu's accessibility efforts, known limitations, and how to report a barrier." },
+      "title": "Accessibility Statement",
+      "intro": "We want this website to work for as many people as possible, including screen reader users and people navigating by keyboard.",
+      "sections": {
+        "0": { "title": "What we have put in place", "body": { "0": "A sequential heading structure and page landmarks to make screen reader navigation easier.", "1": "A skip link to the main content at the start of every page.", "2": "A clearly visible focus indicator on every interactive element.", "3": "Alternative text on images that carry information.", "4": "Respect for the reduced-motion setting in the user's operating system.", "5": "Colour contrast worked to meet the minimum ratio for text." } },
+        "1": { "title": "Limitations we know about", "body": { "0": "This website has not been fully tested by an independent accessibility auditor.", "1": "We cannot claim full conformance with any particular WCAG level. What we can say is that those guidelines are our working reference.", "2": "Some decorative motion remains; it is disabled when the reduced-motion setting is switched on." } },
+        "2": { "title": "Reporting a barrier", "body": { "0": "If you hit something hard to access, email the address below and mention the page and the device you were using. Reports like that genuinely help us fix things." } }
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Laundry handled according to its fabric, with prices and procedures written in the open.",
+    "explore": "Explore",
+    "packages": "Packages",
+    "legalTitle": "Legal",
+    "contactTitle": "Contact",
+    "copyright": "© {year} LaundryKu. All rights reserved.",
+    "builtBy": "Run by {name}",
+    "disclaimer": "Prices and turnaround estimates on this website may change at any time."
+  },
+  "validation": {
+    "fullName": "Name must be at least 3 characters.",
+    "phone": "Enter a valid Indonesian number, for example 081234567890.",
+    "email": "Enter a valid email address.",
+    "address": "Address must be at least 10 characters so the courier can find you.",
+    "city": "Enter your city or regency.",
+    "postalCode": "A postal code is 5 digits.",
+    "subject": "Enter a subject for your message.",
+    "message": "Message must be at least 20 characters.",
+    "consent": "Consent is required to continue.",
+    "date": "Choose a pickup date.",
+    "slot": "Choose a pickup time window.",
+    "cartEmpty": "Your cart is empty.",
+    "formHasErrors": "Some fields need fixing. Please review the highlighted inputs."
+  },
+  "errors": {
+    "requestFailed": "The request could not be processed. Please try again shortly.",
+    "unexpected": "Something unexpected went wrong. Please try again shortly.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The address you opened is not available, or it may have moved.",
+    "generalTitle": "Something went wrong",
+    "generalText": "We are looking into it. Please try again in a moment."
+  },
+  "toast": {
+    "addedToCart": "{name} added to cart",
+    "removedFromCart": "Package removed from cart",
+    "cartCleared": "Cart emptied",
+    "orderSent": "Order sent successfully",
+    "messageSent": "Message sent successfully",
+    "languageChanged": "Language changed"
+  },
+  "days": {
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
+  },
+  "slots": {
+    "morning": "Morning",
+    "midday": "Midday",
+    "afternoon": "Afternoon",
+    "evening": "Evening"
+  }
+}

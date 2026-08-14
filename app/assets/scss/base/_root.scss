@@ -1,0 +1,61 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Token SCSS diekspos sebagai CSS custom property.
+// Custom property adalah SATU-SATUNYA mekanisme yang diizinkan untuk nilai
+// dinamis dari JavaScript (mis. warna aksen per paket) — bukan inline style.
+// =============================================================================
+:root {
+  // Warna
+  --color-ink-900: #{$color-ink-900};
+  --color-ink-800: #{$color-ink-800};
+  --color-ink-700: #{$color-ink-700};
+  --color-ink-600: #{$color-ink-600};
+  --color-ink-500: #{$color-ink-500};
+
+  --color-porcelain-50: #{$color-porcelain-50};
+  --color-porcelain-100: #{$color-porcelain-100};
+  --color-porcelain-200: #{$color-porcelain-200};
+  --color-porcelain-300: #{$color-porcelain-300};
+
+  --color-gold-300: #{$color-gold-300};
+  --color-gold-400: #{$color-gold-400};
+  --color-gold-500: #{$color-gold-500};
+
+  --color-mint-300: #{$color-mint-300};
+  --color-mint-400: #{$color-mint-400};
+  --color-mint-500: #{$color-mint-500};
+
+  --color-blush-400: #{$color-blush-400};
+
+  --color-text: #{$color-text-dark};
+  --color-text-muted: #{$color-text-dark-muted};
+  --color-surface: #{$color-porcelain-100};
+  --color-surface-raised: #{$color-porcelain-50};
+
+  // Aksen aktif — ditimpa per komponen (mis. kartu paket) via custom property.
+  --accent: #{$color-gold-400};
+  --accent-contrast: #{$color-ink-800};
+
+  // Layout
+  --header-height: #{$header-height};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-pill: #{$radius-pill};
+
+  // Motion
+  --duration-base: #{$duration-base};
+  --ease-out-soft: #{$ease-out-soft};
+
+  color-scheme: light;
+}
+
+// Blok bertema gelap (hero, footer, section signature).
+.theme-dark {
+  --color-text: #{$color-text-light};
+  --color-text-muted: #{$color-text-light-muted};
+  --color-surface: #{$color-ink-800};
+  --color-surface-raised: #{$color-ink-700};
+
+  color-scheme: dark;
+}

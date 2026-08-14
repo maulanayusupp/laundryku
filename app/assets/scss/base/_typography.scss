@@ -1,0 +1,173 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Skala tipografi editorial: Fraunces untuk judul, Plus Jakarta Sans untuk teks.
+// =============================================================================
+.display-1,
+.display-2,
+.display-3,
+.heading-1,
+.heading-2,
+.heading-3 {
+  font-family: $font-display;
+  font-weight: $font-weight-semibold;
+  line-height: $leading-tight;
+  letter-spacing: $tracking-tight;
+  font-variation-settings: 'opsz' 92;
+  text-wrap: balance;
+}
+
+.display-1 {
+  font-size: $display-xl;
+}
+
+.display-2 {
+  font-size: $display-lg;
+}
+
+.display-3 {
+  font-size: $display-md;
+}
+
+.heading-1 {
+  font-size: $display-md;
+}
+
+.heading-2 {
+  font-size: $display-sm;
+}
+
+.heading-3 {
+  font-size: $text-xl;
+  line-height: $leading-snug;
+}
+
+.eyebrow {
+  @include eyebrow;
+
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2xs;
+}
+
+.lede {
+  font-size: $text-lg;
+  line-height: $leading-relaxed;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.body-lg {
+  font-size: $text-md;
+  line-height: $leading-relaxed;
+}
+
+.body-sm {
+  font-size: $text-sm;
+  line-height: $leading-normal;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.text-gradient {
+  @include gradient-text;
+}
+
+/// Kata bergaris bawah lengkung — aksen pada judul beranda.
+.text-underline-swash {
+  position: relative;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: -2%;
+    bottom: -0.12em;
+    height: 0.28em;
+    background: linear-gradient(90deg, transparent, rgba(216, 179, 106, 0.75), transparent);
+    border-radius: $radius-pill;
+  }
+}
+
+/// Blok teks panjang untuk halaman legal/tentang.
+.prose {
+  max-width: $container-narrow;
+  color: var(--color-text);
+
+  > * + * {
+    margin-top: $space-md;
+  }
+
+  h2 {
+    font-family: $font-display;
+    font-size: $display-sm;
+    line-height: $leading-snug;
+    margin-top: $space-xl;
+  }
+
+  h3 {
+    font-family: $font-display;
+    font-size: $text-xl;
+    margin-top: $space-lg;
+  }
+
+  p,
+  li {
+    line-height: $leading-relaxed;
+    color: var(--color-text-muted);
+    text-wrap: pretty;
+  }
+
+  ul,
+  ol {
+    padding-left: $space-md;
+
+    > * + * {
+      margin-top: $space-2xs;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+
+    li {
+      position: relative;
+      padding-left: $space-md;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: rem(6);
+        height: rem(6);
+        border-radius: 50%;
+        background: $color-gold-400;
+      }
+    }
+  }
+
+  a {
+    color: $color-mint-500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    @include focus-ring;
+
+    &:hover {
+      color: $color-gold-500;
+    }
+  }
+
+  strong {
+    color: var(--color-text);
+    font-weight: $font-weight-semibold;
+  }
+}

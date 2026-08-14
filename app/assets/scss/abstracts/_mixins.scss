@@ -1,0 +1,145 @@
+@use 'sass:map';
+@use 'variables' as *;
+@use 'functions' as *;
+
+// =============================================================================
+// Mixin bersama. Semua komponen memakai mixin ini agar konsisten.
+// =============================================================================
+
+/// Media query minimum-width berdasarkan peta $breakpoints.
+@mixin from($name) {
+  $value: map.get($breakpoints, $name);
+
+  @if $value == null {
+    @error 'Breakpoint "#{$name}" tidak terdaftar di $breakpoints.';
+  }
+
+  @media (min-width: $value) {
+    @content;
+  }
+}
+
+/// Media query maximum-width (eksklusif) untuk penyesuaian mobile-only.
+@mixin until($name) {
+  $value: map.get($breakpoints, $name);
+
+  @if $value == null {
+    @error 'Breakpoint "#{$name}" tidak terdaftar di $breakpoints.';
+  }
+
+  @media (max-width: calc(#{$value} - 0.02px)) {
+    @content;
+  }
+}
+
+/// Pembungkus konten dengan lebar maksimum dan gutter responsif.
+@mixin container($max: $container-max) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-inline: $gutter;
+}
+
+/// Jarak vertikal standar antar-section.
+@mixin section-spacing($top: $space-section, $bottom: $space-section) {
+  padding-block: $top $bottom;
+}
+
+/// Cincin fokus yang konsisten & terlihat di latar terang maupun gelap.
+@mixin focus-ring($color: $color-mint-400, $offset: 3px) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: $offset;
+    border-radius: $radius-xs;
+  }
+}
+
+/// Sembunyikan secara visual tetapi tetap terbaca screen reader.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// Label huruf kecil dengan spasi lebar — aksen editorial khas LaundryKu.
+@mixin eyebrow($color: $color-gold-400) {
+  font-family: $font-body;
+  font-size: $text-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $tracking-widest;
+  text-transform: uppercase;
+  color: $color;
+}
+
+/// Permukaan kaca (glassmorphism) di atas latar gelap.
+@mixin glass-surface($tint: rgba(255, 255, 255, 0.06), $border: rgba(255, 255, 255, 0.12)) {
+  background: $tint;
+  border: 1px solid $border;
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+/// Kartu di atas latar terang.
+@mixin card-surface {
+  background: $color-porcelain-50;
+  border: 1px solid rgba(22, 32, 58, 0.08);
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+}
+
+/// Batasi teks pada jumlah baris tertentu.
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  line-clamp: $lines;
+  overflow: hidden;
+}
+
+/// Garis rambut emas sebagai pembatas halus.
+@mixin hairline($side: bottom, $color: rgba(216, 179, 106, 0.28)) {
+  border-#{$side}: 1px solid $color;
+}
+
+/// Gradasi teks emas → mint untuk kata kunci di judul.
+@mixin gradient-text($from: $color-gold-300, $to: $color-mint-400) {
+  background: linear-gradient(100deg, $from 0%, $to 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/// Grid responsif dengan lebar kolom minimum.
+@mixin auto-grid($min: rem(280), $gap: $space-md) {
+  display: grid;
+  gap: $gap;
+  grid-template-columns: repeat(auto-fill, minmax(min(#{$min}, 100%), 1fr));
+}
+
+/// Scrollbar tipis bergaya untuk area yang bisa digulir.
+@mixin slim-scrollbar($thumb: rgba(22, 32, 58, 0.24)) {
+  scrollbar-width: thin;
+  scrollbar-color: $thumb transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: $radius-pill;
+  }
+}
+
+/// Nonaktifkan animasi bila pengguna meminta gerakan minimal.
+@mixin respect-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

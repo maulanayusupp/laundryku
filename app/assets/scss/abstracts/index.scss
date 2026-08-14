@@ -1,0 +1,6 @@
+// Barrel abstrak — di-inject otomatis ke setiap file SCSS & blok <style lang="scss">
+// lewat `vite.css.preprocessorOptions.scss.additionalData` di nuxt.config.ts.
+// Isinya WAJIB bebas output CSS (hanya variabel, fungsi, dan mixin).
+@forward 'functions';
+@forward 'variables';
+@forward 'mixins';

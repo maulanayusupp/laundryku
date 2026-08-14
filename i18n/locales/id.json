@@ -1,0 +1,739 @@
+{
+  "brand": {
+    "name": "LaundryKu",
+    "tagline": "Atelier Laundry",
+    "promise": "Antar-jemput, dicuci per jenis kain, dan diwangikan sesuai pilihanmu."
+  },
+  "nav": {
+    "home": "Beranda",
+    "services": "Paket",
+    "about": "Tentang",
+    "faq": "FAQ",
+    "contact": "Kontak",
+    "compliance": "Kepatuhan",
+    "cart": "Keranjang",
+    "menu": "Menu",
+    "openMenu": "Buka menu navigasi",
+    "closeMenu": "Tutup menu navigasi",
+    "skipToContent": "Lompat ke konten utama",
+    "language": "Bahasa",
+    "switchToIndonesian": "Ganti ke Bahasa Indonesia",
+    "switchToEnglish": "Ganti ke Bahasa Inggris"
+  },
+  "common": {
+    "orderNow": "Pesan Sekarang",
+    "seeAllPackages": "Lihat Semua Paket",
+    "viewDetail": "Lihat Detail",
+    "addToCart": "Masukkan Keranjang",
+    "adding": "Memproses...",
+    "checkout": "Lanjut ke Checkout",
+    "backToCatalog": "Kembali ke Katalog",
+    "backToHome": "Kembali ke Beranda",
+    "continueShopping": "Lanjut Belanja",
+    "learnMore": "Selengkapnya",
+    "contactUs": "Hubungi Kami",
+    "sending": "Mengirim...",
+    "send": "Kirim Pesan",
+    "close": "Tutup",
+    "remove": "Hapus",
+    "increase": "Tambah jumlah",
+    "decrease": "Kurangi jumlah",
+    "quantity": "Jumlah",
+    "from": "Mulai dari",
+    "free": "Gratis",
+    "optional": "opsional",
+    "required": "wajib diisi",
+    "backToTop": "Kembali ke atas",
+    "loading": "Memuat...",
+    "search": "Cari",
+    "readDocument": "Baca dokumen",
+    "lastUpdated": "Terakhir diperbarui",
+    "email": "Email",
+    "phone": "Telepon",
+    "whatsapp": "WhatsApp",
+    "address": "Alamat",
+    "hours": "Jam operasional",
+    "notAvailableYet": "Belum tersedia"
+  },
+  "catalog": {
+    "title": "Paket Signature",
+    "units": {
+      "kg": "kilogram",
+      "pcs": "potong",
+      "pair": "pasang",
+      "sqm": "meter persegi"
+    },
+    "unitsShort": {
+      "kg": "kg",
+      "pcs": "pcs",
+      "pair": "pasang",
+      "sqm": "m²"
+    },
+    "turnaround": {
+      "hour": "Selesai sekitar {count} jam",
+      "day": "Selesai sekitar {count} hari"
+    },
+    "minOrder": "Minimum {count} {unit}",
+    "badges": {
+      "bestseller": "Paling Dipesan",
+      "express": "Express",
+      "new": "Baru",
+      "eco": "Ramah Lingkungan"
+    },
+    "categories": {
+      "all": { "name": "Semua Paket", "description": "Dua belas paket signature untuk kebutuhan harian sampai perawatan khusus." },
+      "everyday": { "name": "Harian", "description": "Cuci kiloan untuk kebutuhan rutin rumah tangga." },
+      "premium": { "name": "Premium", "description": "Penanganan lebih teliti untuk pakaian formal dan kain istimewa." },
+      "home": { "name": "Perlengkapan Rumah", "description": "Linen, bed cover, sampai karpet ruang tamu." },
+      "special": { "name": "Perawatan Khusus", "description": "Item yang butuh metode berbeda dari cucian biasa." }
+    },
+    "fragrances": {
+      "cotton-fresh": { "name": "Cotton Fresh", "note": "Wangi kapas bersih yang netral — pilihan aman untuk semua jenis pakaian." },
+      "vanilla-musk": { "name": "Vanilla Musk", "note": "Vanila hangat berpadu musk lembut, terasa nyaman dan tidak menyengat." },
+      "citrus-verbena": { "name": "Citrus Verbena", "note": "Jeruk dan verbena yang segar, cocok untuk pakaian harian dan olahraga." },
+      "jasmine-night": { "name": "Jasmine Night", "note": "Melati malam yang tenang, wanginya bertahan halus di kain tebal." },
+      "matcha-mint": { "name": "Matcha Mint", "note": "Perpaduan teh hijau dan mint yang bersih untuk pakaian aktif." },
+      "oud-amber": { "name": "Oud Amber", "note": "Oud dan amber yang hangat, dipakai untuk kain tradisional dan pakaian formal." },
+      "fragrance-free": { "name": "Tanpa Pewangi", "note": "Tanpa tambahan parfum sama sekali, untuk kulit sensitif dan pakaian bayi." }
+    },
+    "addOns": {
+      "title": "Layanan Tambahan",
+      "subtitle": "Bisa dipilih sesuai kebutuhan, harganya dihitung terpisah.",
+      "express-upgrade": { "name": "Percepat Pengerjaan", "description": "Pesanan masuk jalur prioritas sehingga estimasi selesai lebih cepat." },
+      "extra-press": { "name": "Setrika Ekstra Rapi", "description": "Setrika ulang dengan uap untuk hasil yang lebih licin, cocok untuk kemeja kerja." },
+      "antibacterial": { "name": "Bilas Antibakteri", "description": "Tambahan bilasan dengan cairan antibakteri berlabel aman untuk tekstil." },
+      "double-fragrance": { "name": "Pewangi Dobel", "description": "Takaran pewangi ditambah agar aromanya lebih terasa setelah kering." },
+      "gift-packaging": { "name": "Kemasan Hadiah", "description": "Dikemas dalam boks dengan pita dan kartu ucapan — sekali per pesanan." }
+    },
+    "packages": {
+      "vanilla-cashmere": {
+        "name": "Vanilla Cashmere",
+        "tagline": "Cuci kiloan harian dengan wangi vanila hangat yang menempel lembut di serat kain.",
+        "description": "Paket andalan untuk pakaian sehari-hari. Cucian setiap pelanggan diproses dalam mesin terpisah, dikeringkan dengan suhu sedang supaya warna tidak cepat kusam, lalu dilipat dan dikemas ulang sebelum diantar kembali.",
+        "ideal": "Kaus, kemeja kasual, celana katun, pakaian rumah",
+        "care": {
+          "0": "Cucian dipisah per pelanggan, tidak dicampur dengan milik orang lain",
+          "1": "Deterjen dengan pH seimbang untuk katun dan linen",
+          "2": "Pengeringan suhu sedang untuk menjaga warna",
+          "3": "Dilipat rapi dan dikemas dalam kemasan tertutup"
+        }
+      },
+      "citrus-sorbet": {
+        "name": "Citrus Sorbet",
+        "tagline": "Perlu cepat? Enam jam, wangi jeruk segar, siap dipakai lagi hari itu juga.",
+        "description": "Jalur express untuk kebutuhan mendadak: seragam yang harus dipakai besok pagi, atau baju perjalanan yang baru sempat dicuci malam ini. Ketersediaan slot express terbatas per hari, jadi konfirmasi jadwal akan kami kirim setelah pesanan masuk.",
+        "ideal": "Seragam, pakaian kerja, baju perjalanan",
+        "care": {
+          "0": "Diproses di jalur khusus dengan penanda prioritas",
+          "1": "Volume per batch dibatasi agar waktu tetap terjaga",
+          "2": "Pengeringan cepat dengan suhu yang tetap dipantau",
+          "3": "Estimasi enam jam dihitung sejak cucian diterima di gerai"
+        }
+      },
+      "lavender-milk": {
+        "name": "Lavender Milk",
+        "tagline": "Cuci–kering–lipat paling hemat untuk kebutuhan mingguan satu keluarga.",
+        "description": "Paket paling ekonomis dengan alur kerja sederhana: cuci, keringkan, lipat. Tidak termasuk setrika, sehingga waktu pengerjaan lebih santai dan harganya paling ringan di katalog.",
+        "ideal": "Pakaian rumah, handuk, cucian mingguan keluarga",
+        "care": {
+          "0": "Dipisah berdasarkan warna terang dan gelap",
+          "1": "Deterjen lembut dengan takaran menyesuaikan berat cucian",
+          "2": "Dilipat mengikuti jenis pakaian agar mudah ditata di lemari",
+          "3": "Tidak termasuk setrika — bisa ditambah lewat layanan tambahan"
+        }
+      },
+      "midnight-jasmine": {
+        "name": "Midnight Jasmine",
+        "tagline": "Cuci dan setrika rapi dengan aroma melati malam yang tenang.",
+        "description": "Untuk pakaian yang harus terlihat rapi saat dipakai: kemeja kantor, blus, dan celana bahan. Setelah dicuci, tiap potong disetrika satu per satu dan digantung agar lipatannya tidak kembali.",
+        "ideal": "Kemeja kantor, blus, celana bahan",
+        "care": {
+          "0": "Disetrika satu per satu, bukan per tumpukan",
+          "1": "Suhu setrika disesuaikan dengan label perawatan kain",
+          "2": "Digantung setelah disetrika untuk menjaga bentuk",
+          "3": "Kancing dan jahitan diperiksa sebelum dikembalikan"
+        }
+      },
+      "royal-oud": {
+        "name": "Royal Oud",
+        "tagline": "Dry clean untuk batik, kebaya, dan kain tradisional kesayangan.",
+        "description": "Kain tradisional sering kali tidak tahan cuci mesin biasa. Paket ini memakai metode dry clean dan penanganan manual pada bagian yang rentan, seperti payet, sulaman, dan tepi kain.",
+        "ideal": "Batik tulis, batik cap, kebaya, kain tenun",
+        "care": {
+          "0": "Diperiksa dan dicatat kondisinya sebelum diproses",
+          "1": "Metode dry clean untuk mengurangi risiko luntur",
+          "2": "Payet dan sulaman ditangani manual",
+          "3": "Digantung dengan hanger berlapis agar bahu tidak tertekuk",
+          "4": "Dikembalikan dalam sarung pelindung"
+        }
+      },
+      "caramel-macchiato": {
+        "name": "Caramel Macchiato",
+        "tagline": "Perawatan jas, blazer, dan seragam kerja supaya siluetnya tetap tegas.",
+        "description": "Jas dan blazer punya lapisan dalam yang mudah berubah bentuk kalau salah penanganan. Paket ini fokus pada pembersihan noda setempat, penyegaran serat, dan penyetrikaan dengan bantalan agar bahu dan kerah tetap terbentuk.",
+        "ideal": "Jas, blazer, rompi, seragam kerja",
+        "care": {
+          "0": "Noda diperiksa dan ditangani setempat lebih dulu",
+          "1": "Setrika uap dengan bantalan pada bahu dan kerah",
+          "2": "Kancing ditutup rapat sebelum digantung",
+          "3": "Dikembalikan dengan hanger dan sarung pelindung"
+        }
+      },
+      "rose-champagne": {
+        "name": "Rose Champagne",
+        "tagline": "Penanganan gaun pesta dan kebaya pengantin, dikerjakan bertahap dengan tangan.",
+        "description": "Paket paling teliti di katalog. Gaun diperiksa jahitan demi jahitan, dibersihkan bertahap, dan dikeringkan tanpa mesin pengering. Karena prosesnya panjang, kami akan mengonfirmasi estimasi waktu dan kemungkinan hasil sebelum pengerjaan dimulai.",
+        "ideal": "Gaun pesta, kebaya pengantin, gaun panjang berpayet",
+        "care": {
+          "0": "Konsultasi dan pemeriksaan kondisi sebelum disetujui",
+          "1": "Pembersihan bertahap dengan penanganan manual",
+          "2": "Dikeringkan tanpa mesin pengering",
+          "3": "Payet, renda, dan bordir dikerjakan terpisah",
+          "4": "Dikembalikan dalam sarung gaun panjang"
+        }
+      },
+      "cotton-cloud": {
+        "name": "Cotton Cloud",
+        "tagline": "Bed cover, sprei, dan selimut kembali mengembang dan wangi bersih.",
+        "description": "Perlengkapan tidur berukuran besar butuh mesin berkapasitas besar supaya benar-benar terbilas. Paket ini menangani bed cover, sprei, dan selimut per potong, lengkap dengan pengeringan menyeluruh agar tidak menyimpan lembap.",
+        "ideal": "Bed cover, sprei, selimut, sarung bantal",
+        "care": {
+          "0": "Dicuci dengan mesin kapasitas besar agar terbilas menyeluruh",
+          "1": "Pengeringan sampai kering merata, termasuk bagian jahitan tebal",
+          "2": "Diperiksa kelembapannya sebelum dilipat",
+          "3": "Dikemas dalam kemasan tertutup"
+        }
+      },
+      "honey-oat": {
+        "name": "Honey Oat",
+        "tagline": "Cuci karpet dan permadani, sampai ke serat paling dalam.",
+        "description": "Karpet menyimpan debu jauh lebih banyak daripada yang terlihat. Prosesnya dimulai dari penyedotan debu kering, pencucian sesuai jenis serat, lalu pengeringan yang cukup lama supaya tidak menimbulkan bau apak.",
+        "ideal": "Karpet ruang tamu, permadani, keset besar",
+        "care": {
+          "0": "Penyedotan debu kering sebelum dicuci",
+          "1": "Metode pencucian menyesuaikan jenis serat",
+          "2": "Pengeringan bertahap untuk mencegah bau apak",
+          "3": "Serat disisir kembali sebelum digulung"
+        }
+      },
+      "matcha-mint": {
+        "name": "Matcha Mint",
+        "tagline": "Deep clean pakaian olahraga — fokusnya pada bau, bukan sekadar wangi.",
+        "description": "Pakaian olahraga berbahan sintetis cenderung menahan bau meskipun sudah dicuci. Paket ini menambahkan tahap perendaman khusus sebelum pencucian utama, dan menghindari pelembut yang bisa menutup pori kain.",
+        "ideal": "Jersey, legging, baju gym, jaket lari",
+        "care": {
+          "0": "Perendaman awal untuk mengurangi bau yang menempel",
+          "1": "Tanpa pelembut agar pori kain tidak tertutup",
+          "2": "Pengeringan suhu rendah untuk bahan elastis",
+          "3": "Dilipat tanpa ditumpuk terlalu padat"
+        }
+      },
+      "peach-blossom": {
+        "name": "Peach Blossom",
+        "tagline": "Pakaian bayi dicuci terpisah dengan deterjen tanpa pewangi tambahan.",
+        "description": "Kulit bayi lebih mudah bereaksi terhadap residu deterjen dan parfum. Paket ini memakai mesin yang dibilas kosong lebih dulu, deterjen tanpa pewangi, dan bilasan tambahan untuk mengurangi sisa sabun.",
+        "ideal": "Baju bayi, bedong, selimut bayi, popok kain",
+        "care": {
+          "0": "Mesin dibilas kosong sebelum digunakan",
+          "1": "Deterjen tanpa pewangi dan tanpa pemutih",
+          "2": "Bilasan tambahan untuk mengurangi sisa sabun",
+          "3": "Dikeringkan terpisah dari cucian lain",
+          "4": "Dikemas dalam kemasan baru yang tertutup"
+        }
+      },
+      "sea-salt-breeze": {
+        "name": "Sea Salt Breeze",
+        "tagline": "Cuci sepatu dan sneaker, dikerjakan manual bagian per bagian.",
+        "description": "Sepatu tidak dicuci dengan mesin. Sol, upper, dan tali dikerjakan terpisah dengan sikat dan cairan yang menyesuaikan bahan — kanvas, kulit sintetis, atau suede punya perlakuan berbeda.",
+        "ideal": "Sneaker kanvas, sepatu lari, sepatu sekolah",
+        "care": {
+          "0": "Sol, upper, dan tali dikerjakan terpisah",
+          "1": "Cairan pembersih menyesuaikan bahan sepatu",
+          "2": "Dikeringkan dengan angin, bukan panas langsung",
+          "3": "Dikembalikan dalam kantong sepatu"
+        }
+      }
+    },
+    "filters": {
+      "searchPlaceholder": "Cari paket atau aroma...",
+      "sortLabel": "Urutkan",
+      "sort": {
+        "recommended": "Rekomendasi",
+        "price-asc": "Harga terendah",
+        "price-desc": "Harga tertinggi",
+        "fastest": "Paling cepat selesai"
+      },
+      "resultCount": "Menampilkan {count} dari {total} paket",
+      "emptyTitle": "Paket tidak ditemukan",
+      "emptyText": "Coba ubah kata kunci atau pilih kategori lain.",
+      "reset": "Atur ulang filter"
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "Laundry Antar-Jemput dengan 12 Paket Pilihan",
+      "description": "LaundryKu menyediakan layanan cuci antar-jemput dengan 12 paket signature: cuci kiloan, express, dry clean batik, perawatan sepatu, karpet, hingga gaun pesta. Pilih aromanya sendiri."
+    },
+    "hero": {
+      "eyebrow": "Atelier Laundry",
+      "titleLine1": "Cucian rapi,",
+      "titleLine2": "wanginya",
+      "titleItalic": "kamu yang pilih",
+      "lede": "Dua belas paket dengan penanganan berbeda-beda — dari cuci kiloan harian sampai perawatan gaun pesta. Kami jemput, kerjakan sesuai jenis kain, lalu antar kembali.",
+      "primaryCta": "Pilih Paket",
+      "secondaryCta": "Hitung Estimasi",
+      "facts": {
+        "packages": { "value": "12", "label": "Paket signature dengan penanganan berbeda" },
+        "fragrances": { "value": "7", "label": "Pilihan aroma, termasuk tanpa pewangi" },
+        "express": { "value": "6 jam", "label": "Estimasi tercepat lewat paket express" }
+      },
+      "seal": "Dicuci terpisah · Diantar kembali ·",
+      "scroll": "Gulir",
+      "cardLabels": {
+        "one": "Vanilla Cashmere",
+        "two": "Midnight Jasmine",
+        "three": "Sea Salt Breeze"
+      }
+    },
+    "marquee": {
+      "items": {
+        "0": "Antar-jemput terjadwal",
+        "1": "Dicuci terpisah per pelanggan",
+        "2": "Tujuh pilihan aroma",
+        "3": "Dry clean kain tradisional",
+        "4": "Perawatan sepatu manual",
+        "5": "Estimasi harga transparan"
+      }
+    },
+    "promise": {
+      "eyebrow": "Cara kami bekerja",
+      "title": "Yang kami janjikan, dan yang belum bisa kami janjikan",
+      "text": "Kami memilih untuk menuliskan batasannya sekalian. Lebih baik ekspektasinya jelas sejak awal daripada kecewa di akhir.",
+      "items": {
+        "0": { "title": "Dipisah per pelanggan", "text": "Cucian satu pelanggan tidak dicampur dengan pelanggan lain dalam satu mesin." },
+        "1": { "title": "Harga dihitung di depan", "text": "Estimasi muncul sebelum kamu memesan. Kalau berat aktual berbeda, kami konfirmasi dulu sebelum melanjutkan." },
+        "2": { "title": "Penanganan sesuai jenis kain", "text": "Batik, sepatu, dan pakaian bayi punya prosedur sendiri — bukan satu metode untuk semua." },
+        "3": { "title": "Estimasi, bukan jaminan waktu", "text": "Waktu pengerjaan adalah estimasi. Cuaca dan antrean bisa memengaruhi, dan kami akan mengabari bila meleset." },
+        "4": { "title": "Noda tidak selalu hilang", "text": "Kami berusaha semaksimal mungkin, tetapi tidak semua noda bisa hilang total. Kami akan memberi tahu sebelum memaksakan proses." }
+      }
+    },
+    "signature": {
+      "eyebrow": "Paket Signature",
+      "title": "Dua belas paket, dua belas cara penanganan",
+      "text": "Setiap paket punya alur kerja, deterjen, dan waktu pengerjaan sendiri. Pilih yang paling cocok dengan isi keranjang cucianmu."
+    },
+    "fragranceLab": {
+      "eyebrow": "Ruang Aroma",
+      "title": "Pilih aromanya, bukan kami yang menentukan",
+      "text": "Setiap paket punya aroma bawaan, tapi kamu bebas menggantinya saat memesan. Termasuk pilihan tanpa pewangi sama sekali.",
+      "hint": "Klik salah satu aroma untuk membaca karakternya."
+    },
+    "estimator": {
+      "eyebrow": "Estimasi Cepat",
+      "title": "Hitung perkiraan biaya sebelum memesan",
+      "text": "Geser jumlahnya dan pilih paket untuk melihat perkiraan biaya. Angka ini estimasi awal, bukan tagihan final.",
+      "packageLabel": "Paket",
+      "quantityLabel": "Jumlah",
+      "resultLabel": "Perkiraan biaya",
+      "unitPrice": "Harga satuan",
+      "deliveryLine": "Antar-jemput",
+      "freeDeliveryNote": "Gratis antar-jemput untuk pesanan mulai {amount}.",
+      "disclaimer": "Estimasi dihitung dari harga katalog dan jumlah yang kamu masukkan. Total akhir mengikuti hasil penimbangan atau pemeriksaan di gerai, dan akan dikonfirmasi sebelum dikerjakan.",
+      "cta": "Pesan paket ini"
+    },
+    "process": {
+      "eyebrow": "Alurnya",
+      "title": "Empat langkah, tidak ada kejutan di tengah jalan",
+      "steps": {
+        "0": { "title": "Pesan & jadwalkan", "text": "Pilih paket, aroma, dan waktu penjemputan yang kamu inginkan lewat website." },
+        "1": { "title": "Penjemputan", "text": "Cucian dijemput di alamatmu, ditimbang atau dihitung, lalu dicatat kondisinya." },
+        "2": { "title": "Pengerjaan", "text": "Diproses sesuai paket yang dipilih. Kalau ada temuan di luar dugaan, kami kabari dulu." },
+        "3": { "title": "Diantar kembali", "text": "Cucian dikemas, diantar kembali sesuai jadwal, dan pembayaran diselesaikan saat itu." }
+      }
+    },
+    "faq": {
+      "eyebrow": "Pertanyaan Umum",
+      "title": "Hal yang paling sering ditanyakan",
+      "cta": "Lihat semua pertanyaan"
+    },
+    "cta": {
+      "title": "Siap mencoba paket pertamamu?",
+      "text": "Pilih paketnya, tentukan aromanya, dan atur jadwal penjemputan dalam beberapa menit.",
+      "primary": "Lihat Katalog",
+      "secondary": "Tanya Dulu"
+    }
+  },
+  "services": {
+    "seo": {
+      "title": "Katalog Paket Laundry",
+      "description": "Bandingkan 12 paket laundry LaundryKu: cuci kiloan, express 6 jam, cuci setrika, dry clean batik, perawatan sepatu, karpet, linen, hingga gaun pesta."
+    },
+    "head": {
+      "eyebrow": "Katalog",
+      "title": "Pilih paket sesuai isi keranjang cucianmu",
+      "text": "Harga, estimasi waktu, dan cara penanganan setiap paket ditulis terbuka supaya kamu bisa membandingkan sendiri."
+    }
+  },
+  "product": {
+    "seo": {
+      "descriptionSuffix": "Lihat harga, estimasi waktu pengerjaan, dan cara penanganannya di LaundryKu."
+    },
+    "backLink": "Semua paket",
+    "howWeHandle": "Cara kami menanganinya",
+    "idealFor": "Cocok untuk",
+    "fragranceLabel": "Pilih aroma",
+    "fragranceDefault": "Aroma bawaan paket ini",
+    "turnaroundLabel": "Estimasi selesai",
+    "minOrderLabel": "Minimum pesanan",
+    "categoryLabel": "Kategori",
+    "totalLabel": "Perkiraan total",
+    "addedToCart": "Ditambahkan ke keranjang",
+    "relatedTitle": "Paket lain yang mungkin cocok",
+    "priceNote": "Harga dapat berubah sewaktu-waktu. Total akhir mengikuti hasil penimbangan atau pemeriksaan di gerai."
+  },
+  "cart": {
+    "seo": {
+      "title": "Keranjang",
+      "description": "Tinjau paket laundry yang kamu pilih sebelum melanjutkan ke checkout."
+    },
+    "title": "Keranjang",
+    "drawerTitle": "Keranjang kamu",
+    "itemCount": "{count} item",
+    "emptyTitle": "Keranjang masih kosong",
+    "emptyText": "Pilih salah satu dari dua belas paket signature untuk memulai.",
+    "summaryTitle": "Ringkasan pesanan",
+    "subtotal": "Subtotal",
+    "delivery": "Antar-jemput",
+    "total": "Total",
+    "deliveryMethod": "Metode pengambilan",
+    "pickup": "Dijemput ke alamat saya",
+    "dropoff": "Saya antar sendiri ke gerai",
+    "freeDeliveryHint": "Tambah {amount} lagi untuk gratis antar-jemput.",
+    "freeDeliveryReached": "Pesanan ini sudah gratis antar-jemput.",
+    "removeItem": "Hapus paket ini dari keranjang",
+    "priceNote": "Total di atas adalah estimasi berdasarkan jumlah yang kamu masukkan.",
+    "clear": "Kosongkan keranjang",
+    "cleared": "Keranjang dikosongkan"
+  },
+  "checkout": {
+    "seo": {
+      "title": "Checkout",
+      "description": "Lengkapi data pemesanan laundry dan pilih jadwal penjemputan."
+    },
+    "title": "Selesaikan pesanan",
+    "subtitle": "Isi data di bawah ini. Kami akan menghubungi lewat WhatsApp atau email untuk konfirmasi jadwal.",
+    "steps": {
+      "contact": "Data pemesan",
+      "delivery": "Pengambilan & pengantaran",
+      "schedule": "Jadwal",
+      "payment": "Pembayaran"
+    },
+    "fields": {
+      "fullName": "Nama lengkap",
+      "phone": "Nomor WhatsApp aktif",
+      "phoneHint": "Contoh: 081234567890",
+      "email": "Email",
+      "emailHint": "Konfirmasi pesanan dikirim ke alamat ini.",
+      "address": "Alamat lengkap",
+      "addressHint": "Sertakan patokan supaya kurir lebih mudah menemukan lokasi.",
+      "city": "Kota / Kabupaten",
+      "postalCode": "Kode pos",
+      "notes": "Catatan untuk kami",
+      "notesHint": "Misalnya: ada noda di kerah kemeja putih, tolong diperiksa lebih dulu.",
+      "date": "Tanggal penjemputan",
+      "slot": "Rentang waktu"
+    },
+    "delivery": {
+      "pickupTitle": "Dijemput ke alamat saya",
+      "pickupText": "Kurir datang sesuai jadwal yang kamu pilih.",
+      "dropoffTitle": "Saya antar sendiri ke gerai",
+      "dropoffText": "Tidak dikenakan biaya antar-jemput.",
+      "addressRequiredNote": "Alamat wajib diisi bila memilih penjemputan."
+    },
+    "payment": {
+      "codTitle": "Bayar saat pengantaran",
+      "codText": "Pembayaran tunai atau transfer saat cucian diantar kembali.",
+      "transferTitle": "Transfer bank",
+      "transferText": "Detail rekening dikirim setelah pesanan dikonfirmasi.",
+      "onlineUnavailable": "Pembayaran online otomatis belum tersedia. Saat ini pembayaran diselesaikan langsung dengan tim kami."
+    },
+    "consent": "Saya sudah membaca dan menyetujui Syarat & Ketentuan serta Kebijakan Privasi LaundryKu.",
+    "submit": "Kirim Pesanan",
+    "submitting": "Mengirim pesanan...",
+    "emptyCartTitle": "Belum ada yang bisa dipesan",
+    "emptyCartText": "Tambahkan paket ke keranjang terlebih dahulu.",
+    "scheduleNote": "Jadwal yang kamu pilih akan kami konfirmasi ulang. Bila slotnya penuh, kami tawarkan waktu terdekat lainnya.",
+    "success": {
+      "seo": { "title": "Pesanan Diterima", "description": "Pesanan laundry kamu sudah kami terima." },
+      "eyebrow": "Pesanan diterima",
+      "title": "Terima kasih, pesanannya sudah masuk",
+      "text": "Kami akan menghubungi kamu untuk mengonfirmasi jadwal dan detail cucian sebelum penjemputan.",
+      "referenceLabel": "Kode pesanan",
+      "saveNote": "Simpan kode ini untuk memudahkan komunikasi dengan tim kami.",
+      "nextSteps": {
+        "0": { "title": "Konfirmasi", "text": "Tim kami menghubungi lewat WhatsApp atau email untuk memastikan jadwal." },
+        "1": { "title": "Penjemputan", "text": "Cucian dijemput, ditimbang atau dihitung, dan dicatat kondisinya bersamamu." },
+        "2": { "title": "Pengantaran", "text": "Setelah selesai, cucian diantar kembali dan pembayaran diselesaikan." }
+      },
+      "noOrder": "Tidak ada data pesanan yang bisa ditampilkan. Kemungkinan halaman ini dibuka langsung tanpa melalui proses checkout."
+    }
+  },
+  "about": {
+    "seo": {
+      "title": "Tentang LaundryKu",
+      "description": "LaundryKu adalah layanan laundry antar-jemput yang menangani cucian sesuai jenis kain, dengan harga dan prosedur yang ditulis terbuka."
+    },
+    "head": {
+      "eyebrow": "Tentang Kami",
+      "title": "Usaha laundry yang memilih untuk transparan",
+      "text": "LaundryKu dirintis dengan satu prinsip sederhana: pelanggan berhak tahu cucian mereka diapakan, berapa biayanya, dan apa yang tidak bisa kami janjikan."
+    },
+    "story": {
+      "title": "Awalnya dari keluhan yang itu-itu saja",
+      "paragraph1": "Cucian tertukar, warna kaus jadi kusam, batik yang luntur setelah sekali cuci, dan tagihan yang berbeda dari perkiraan awal. Keluhan seperti ini terdengar berulang-ulang, dan hampir selalu berakar pada hal yang sama: proses yang tidak dijelaskan sejak awal.",
+      "paragraph2": "LaundryKu dibangun untuk menjawab itu. Setiap paket punya prosedur yang ditulis apa adanya di halaman produknya — termasuk hal-hal yang tidak bisa kami janjikan, seperti noda lama yang mungkin tidak hilang total.",
+      "paragraph3": "Kami masih usaha yang baru berjalan. Beberapa hal masih kami bangun, dan kami memilih untuk menyebutkannya terang-terangan ketimbang mengaku sudah lebih besar dari kenyataan."
+    },
+    "values": {
+      "title": "Yang kami pegang",
+      "items": {
+        "0": { "title": "Terbuka soal harga", "text": "Harga katalog dan cara perhitungannya ditulis di website. Bila ada perbedaan saat penimbangan, kami konfirmasi lebih dulu." },
+        "1": { "title": "Terbuka soal batasan", "text": "Kami menulis apa yang tidak bisa kami janjikan. Tidak ada klaim hasil sempurna untuk semua kondisi kain." },
+        "2": { "title": "Perlakuan sesuai kain", "text": "Dua belas paket berarti dua belas prosedur berbeda, bukan satu metode yang dipakai untuk semua jenis cucian." },
+        "3": { "title": "Data pelanggan seperlunya", "text": "Kami hanya meminta data yang dibutuhkan untuk menjemput, mengerjakan, dan mengantar pesanan." }
+      }
+    },
+    "status": {
+      "title": "Status usaha saat ini",
+      "text": "Demi kejelasan, berikut kondisi LaundryKu apa adanya per tanggal pembaruan halaman ini:",
+      "items": {
+        "0": "Website ini adalah kanal pemesanan utama kami; pesanan yang masuk dikonfirmasi manual oleh tim.",
+        "1": "Pembayaran online otomatis belum aktif — pembayaran diselesaikan saat pengantaran atau lewat transfer.",
+        "2": "Area layanan, alamat gerai, dan nomor telepon operasional sedang difinalkan dan akan diumumkan di halaman ini.",
+        "3": "Kami belum memiliki sertifikasi pihak ketiga apa pun, dan tidak mengklaim memilikinya."
+      }
+    },
+    "contactCta": {
+      "title": "Ada yang ingin ditanyakan lebih dulu?",
+      "text": "Kirim pertanyaan lewat halaman kontak. Kami balas secepat yang kami bisa.",
+      "cta": "Ke Halaman Kontak"
+    }
+  },
+  "contact": {
+    "seo": {
+      "title": "Kontak",
+      "description": "Hubungi LaundryKu untuk pertanyaan seputar paket, harga, jadwal penjemputan, atau kerja sama."
+    },
+    "head": {
+      "eyebrow": "Kontak",
+      "title": "Mari bicara",
+      "text": "Pertanyaan soal paket, permintaan penanganan khusus, atau masukan — semuanya kami baca."
+    },
+    "panel": {
+      "title": "Kanal resmi",
+      "text": "Saat ini email adalah kanal komunikasi resmi kami. Kanal lain akan ditambahkan setelah tersedia.",
+      "responseTitle": "Waktu respons",
+      "responseText": "Kami berusaha membalas pada hari kerja. Belum ada jaminan waktu balasan tertentu.",
+      "ownerLabel": "Penanggung jawab",
+      "pendingNote": "Nomor telepon dan alamat gerai belum kami cantumkan karena masih difinalkan. Kami memilih tidak menampilkan informasi yang belum pasti."
+    },
+    "form": {
+      "title": "Kirim pesan",
+      "name": "Nama",
+      "email": "Email",
+      "subject": "Subjek",
+      "message": "Pesan",
+      "messageHint": "Ceritakan sedetail mungkin supaya kami bisa menjawab dengan tepat.",
+      "consent": "Saya setuju data yang saya kirim diproses untuk menjawab pertanyaan ini, sesuai Kebijakan Privasi.",
+      "successTitle": "Pesan terkirim",
+      "successText": "Terima kasih. Kami akan membalas ke email yang kamu tulis. Nomor tiket: {reference}",
+      "sendAnother": "Kirim pesan lain"
+    }
+  },
+  "faq": {
+    "seo": {
+      "title": "Pertanyaan yang Sering Diajukan",
+      "description": "Jawaban seputar cara pemesanan, harga, waktu pengerjaan, penanganan noda, dan kebijakan LaundryKu."
+    },
+    "head": {
+      "eyebrow": "FAQ",
+      "title": "Pertanyaan yang sering diajukan",
+      "text": "Kalau pertanyaanmu belum terjawab di sini, kirim lewat halaman kontak."
+    },
+    "asideTitle": "Masih ada pertanyaan?",
+    "asideText": "Kami lebih senang menjawab pertanyaan sebelum kamu memesan daripada menjelaskan setelah ada masalah.",
+    "items": {
+      "0": { "q": "Bagaimana cara memesan?", "a": "Pilih paket di halaman katalog, tentukan aroma dan layanan tambahan bila perlu, lalu lanjut ke checkout. Isi data dan jadwal penjemputan, kemudian kirim pesanan. Tim kami akan menghubungi untuk konfirmasi." },
+      "1": { "q": "Apakah harga di website sudah final?", "a": "Belum. Harga di website adalah harga katalog per satuan. Total akhir mengikuti hasil penimbangan atau pemeriksaan saat cucian diterima. Bila ada selisih, kami konfirmasi lebih dulu sebelum melanjutkan." },
+      "2": { "q": "Berapa lama pengerjaannya?", "a": "Setiap paket punya estimasi sendiri, mulai dari sekitar enam jam untuk paket express sampai beberapa hari untuk penanganan khusus. Angka tersebut adalah estimasi, bukan jaminan waktu." },
+      "3": { "q": "Apakah cucian saya dicampur dengan pelanggan lain?", "a": "Tidak. Cucian setiap pelanggan diproses dalam mesin terpisah." },
+      "4": { "q": "Bagaimana kalau nodanya tidak hilang?", "a": "Kami akan memberi tahu sebelum memaksakan proses yang berisiko merusak kain. Tidak semua noda, terutama yang sudah lama atau sudah pernah disetrika, bisa hilang total." },
+      "5": { "q": "Apa yang terjadi kalau ada kerusakan atau kehilangan?", "a": "Laporkan maksimal 2x24 jam setelah cucian diterima, sertakan foto dan kode pesanan. Prosedur dan batas kompensasinya dijelaskan di halaman Kebijakan Klaim." },
+      "6": { "q": "Metode pembayaran apa yang tersedia?", "a": "Saat ini pembayaran dilakukan tunai atau transfer saat pengantaran. Pembayaran online otomatis di website belum aktif." },
+      "7": { "q": "Apakah bisa minta tanpa pewangi?", "a": "Bisa. Pilih aroma Tanpa Pewangi saat memesan. Paket pakaian bayi memakai pilihan ini sebagai bawaan." },
+      "8": { "q": "Area mana saja yang dilayani?", "a": "Area layanan sedang difinalkan dan akan diumumkan di halaman Tentang. Untuk sementara, kirim alamatmu lewat halaman kontak dan kami cek ketersediaannya." },
+      "9": { "q": "Bagaimana data pribadi saya digunakan?", "a": "Data yang kamu isi dipakai untuk memproses pesanan dan menghubungimu. Rinciannya ada di Kebijakan Privasi." }
+    }
+  },
+  "compliance": {
+    "seo": {
+      "title": "Kepatuhan & Dokumen Legal",
+      "description": "Ringkasan komitmen kepatuhan LaundryKu beserta dokumen syarat & ketentuan, privasi, cookie, klaim, dan aksesibilitas."
+    },
+    "head": {
+      "eyebrow": "Kepatuhan",
+      "title": "Dokumen dan komitmen kami",
+      "text": "Semua ketentuan yang mengikat pemesanan di website ini dikumpulkan di satu halaman supaya mudah ditelusuri."
+    },
+    "documentsTitle": "Dokumen",
+    "documents": {
+      "terms": { "title": "Syarat & Ketentuan", "text": "Aturan pemesanan, kewajiban kedua pihak, dan batasan tanggung jawab." },
+      "privacy": { "title": "Kebijakan Privasi", "text": "Data apa yang kami kumpulkan, untuk apa, dan bagaimana kamu bisa mengendalikannya." },
+      "cookies": { "title": "Kebijakan Cookie", "text": "Cookie dan penyimpanan lokal yang dipakai website ini." },
+      "refund": { "title": "Kebijakan Klaim & Kompensasi", "text": "Prosedur bila ada kerusakan, kehilangan, atau hasil yang tidak sesuai." },
+      "accessibility": { "title": "Pernyataan Aksesibilitas", "text": "Upaya dan keterbatasan aksesibilitas website ini." }
+    },
+    "commitmentsTitle": "Komitmen operasional",
+    "commitments": {
+      "0": { "title": "Data seperlunya", "text": "Kami hanya mengumpulkan data yang dibutuhkan untuk menjemput, mengerjakan, dan mengantar pesanan." },
+      "1": { "title": "Tanpa penjualan data", "text": "Kami tidak menjual atau menyewakan data pelanggan kepada pihak ketiga." },
+      "2": { "title": "Harga tanpa biaya tersembunyi", "text": "Semua komponen biaya ditampilkan sebelum pesanan dikirim." },
+      "3": { "title": "Klaim ditanggapi tertulis", "text": "Setiap laporan kerusakan atau kehilangan dijawab tertulis melalui email." }
+    },
+    "statusTitle": "Status kepatuhan saat ini",
+    "statusText": "Kami mencatat hal-hal yang belum selesai supaya tidak terkesan lebih siap daripada kenyataannya:",
+    "statusItems": {
+      "0": "Badan hukum dan nomor izin usaha belum kami cantumkan karena masih dalam proses. Halaman ini akan diperbarui setelah tersedia.",
+      "1": "Website ini belum memproses pembayaran online, sehingga tidak menyimpan data kartu atau rekening.",
+      "2": "Belum ada audit atau sertifikasi pihak ketiga atas praktik keamanan kami, dan kami tidak mengklaim memilikinya."
+    }
+  },
+  "legal": {
+    "tocTitle": "Daftar isi",
+    "effectiveDate": "Berlaku sejak",
+    "contactLine": "Pertanyaan mengenai dokumen ini dapat dikirim ke {email}.",
+    "backToCompliance": "Semua dokumen",
+    "terms": {
+      "seo": { "title": "Syarat & Ketentuan", "description": "Ketentuan penggunaan layanan dan website LaundryKu, termasuk aturan pemesanan, pembayaran, dan batasan tanggung jawab." },
+      "title": "Syarat & Ketentuan",
+      "intro": "Dokumen ini mengatur penggunaan website LaundryKu dan layanan laundry yang dipesan melaluinya. Dengan mengirimkan pesanan, kamu dianggap telah membaca dan menyetujui ketentuan di bawah ini.",
+      "sections": {
+        "0": { "title": "Definisi", "body": { "0": "\"Kami\" merujuk pada LaundryKu, usaha layanan laundry yang dikelola oleh penanggung jawab yang tercantum di halaman Kontak.", "1": "\"Kamu\" atau \"Pelanggan\" merujuk pada pihak yang memesan layanan melalui website ini.", "2": "\"Pesanan\" adalah permintaan layanan yang dikirim melalui formulir checkout di website ini." } },
+        "1": { "title": "Pemesanan dan konfirmasi", "body": { "0": "Pesanan yang dikirim melalui website belum bersifat final. Pesanan menjadi mengikat setelah kami konfirmasi melalui email atau pesan.", "1": "Kami berhak menolak atau membatalkan pesanan bila item di luar kemampuan penanganan kami, alamat berada di luar area layanan, atau data yang diberikan tidak dapat diverifikasi.", "2": "Jadwal penjemputan yang kamu pilih adalah preferensi. Bila slot tidak tersedia, kami akan menawarkan waktu terdekat lainnya." } },
+        "2": { "title": "Harga dan pembayaran", "body": { "0": "Harga yang tercantum di website adalah harga katalog per satuan dan dapat berubah sewaktu-waktu tanpa pemberitahuan sebelumnya.", "1": "Total akhir dihitung berdasarkan hasil penimbangan atau pemeriksaan saat cucian diterima. Bila hasilnya berbeda dari estimasi, kami akan mengonfirmasi sebelum melanjutkan pengerjaan.", "2": "Pembayaran saat ini dilakukan secara tunai atau transfer pada saat pengantaran. Website ini belum memproses pembayaran online otomatis." } },
+        "3": { "title": "Kewajiban pelanggan", "body": { "0": "Pastikan tidak ada barang berharga, uang, dokumen, atau benda elektronik yang tertinggal di dalam cucian. Kami tidak bertanggung jawab atas benda semacam itu.", "1": "Beri tahu kami bila ada kain khusus, noda tertentu, atau instruksi perawatan yang perlu diperhatikan, sebaiknya pada kolom catatan saat memesan.", "2": "Data yang kamu berikan harus benar dan dapat dihubungi, khususnya nomor kontak dan alamat penjemputan." } },
+        "4": { "title": "Batasan layanan", "body": { "0": "Estimasi waktu pengerjaan adalah perkiraan, bukan jaminan. Antrean, cuaca, dan kondisi kain dapat memengaruhi durasi.", "1": "Kami tidak menjamin seluruh noda dapat dihilangkan. Noda lama, noda yang sudah terkena panas setrika, atau bahan pewarna tertentu bisa menetap.", "2": "Kami tidak bertanggung jawab atas kerusakan yang timbul akibat cacat produksi kain, keausan wajar, atau label perawatan yang tidak sesuai dengan bahan aslinya." } },
+        "5": { "title": "Klaim", "body": { "0": "Prosedur klaim atas kerusakan, kehilangan, atau hasil yang tidak sesuai diatur dalam Kebijakan Klaim & Kompensasi yang merupakan bagian tak terpisahkan dari dokumen ini." } },
+        "6": { "title": "Hak kekayaan intelektual", "body": { "0": "Nama, logo, teks, dan ilustrasi pada website ini adalah milik LaundryKu, kecuali dinyatakan lain. Penggunaan ulang untuk kepentingan komersial memerlukan izin tertulis." } },
+        "7": { "title": "Perubahan ketentuan", "body": { "0": "Kami dapat memperbarui dokumen ini sewaktu-waktu. Versi terbaru selalu ditampilkan di halaman ini beserta tanggal berlakunya. Pesanan yang sudah dikonfirmasi mengikuti ketentuan yang berlaku saat konfirmasi." } },
+        "8": { "title": "Hukum yang berlaku", "body": { "0": "Dokumen ini tunduk pada hukum Republik Indonesia. Perselisihan diupayakan diselesaikan secara musyawarah terlebih dahulu." } }
+      }
+    },
+    "privacy": {
+      "seo": { "title": "Kebijakan Privasi", "description": "Penjelasan data pribadi yang dikumpulkan LaundryKu, tujuan penggunaannya, masa simpan, dan hak kamu sebagai pemilik data." },
+      "title": "Kebijakan Privasi",
+      "intro": "Kebijakan ini menjelaskan data pribadi apa yang kami kumpulkan melalui website LaundryKu, untuk apa data itu digunakan, dan hak apa yang kamu miliki atas data tersebut. Kami menyusunnya dengan mengacu pada Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.",
+      "sections": {
+        "0": { "title": "Pengendali data", "body": { "0": "Pengendali data pribadi untuk website ini adalah LaundryKu, dengan penanggung jawab yang tercantum pada halaman Kontak.", "1": "Badan hukum resmi belum kami cantumkan karena masih dalam proses. Halaman ini akan diperbarui setelah tersedia." } },
+        "1": { "title": "Data yang kami kumpulkan", "body": { "0": "Data yang kamu isi sendiri: nama, nomor telepon, alamat email, alamat penjemputan, kota, kode pos, dan catatan pesanan.", "1": "Data pesanan: paket yang dipilih, jumlah, aroma, layanan tambahan, jadwal, dan metode pembayaran yang dipilih.", "2": "Data teknis dasar yang tersimpan di perangkatmu sendiri: isi keranjang belanja dan preferensi bahasa. Rinciannya ada di Kebijakan Cookie.", "3": "Kami tidak mengumpulkan data kartu kredit atau rekening bank melalui website ini, karena pembayaran online belum aktif." } },
+        "2": { "title": "Tujuan penggunaan", "body": { "0": "Memproses, menjadwalkan, dan mengantarkan pesanan laundry.", "1": "Menghubungi kamu untuk konfirmasi pesanan, perubahan jadwal, atau temuan pada cucian.", "2": "Menjawab pertanyaan yang dikirim melalui formulir kontak.", "3": "Menyimpan catatan pesanan sebagai bukti transaksi dan dasar penanganan klaim." } },
+        "3": { "title": "Dasar pemrosesan", "body": { "0": "Pemrosesan data dilakukan atas dasar pelaksanaan perjanjian layanan yang kamu minta, serta persetujuan yang kamu berikan saat mengirim formulir." } },
+        "4": { "title": "Berbagi data", "body": { "0": "Kami tidak menjual, menyewakan, atau menukar data pribadi kamu.", "1": "Data dapat dibagikan secara terbatas kepada kurir atau mitra operasional yang membantu penjemputan dan pengantaran, sebatas yang dibutuhkan untuk menjalankan pesanan.", "2": "Data dapat diungkapkan bila diwajibkan oleh peraturan perundang-undangan atau permintaan resmi aparat penegak hukum." } },
+        "5": { "title": "Masa penyimpanan", "body": { "0": "Data pesanan disimpan selama diperlukan untuk keperluan layanan, penanganan klaim, dan pembukuan.", "1": "Pesan yang dikirim melalui formulir kontak disimpan selama diperlukan untuk menindaklanjuti pertanyaan tersebut.", "2": "Kamu dapat meminta penghapusan data kapan saja, sepanjang tidak bertentangan dengan kewajiban penyimpanan lain." } },
+        "6": { "title": "Hak kamu", "body": { "0": "Meminta informasi mengenai data pribadi kamu yang kami simpan.", "1": "Meminta perbaikan data yang tidak akurat.", "2": "Meminta penghapusan data atau menarik persetujuan.", "3": "Mengajukan keberatan atas pemrosesan tertentu.", "4": "Permintaan dapat dikirim ke alamat email yang tercantum di bawah. Kami akan menindaklanjuti dalam waktu yang wajar." } },
+        "7": { "title": "Keamanan", "body": { "0": "Kami mengambil langkah yang wajar untuk menjaga kerahasiaan data, termasuk membatasi akses hanya kepada pihak yang membutuhkannya.", "1": "Perlu diketahui bahwa tidak ada metode pengiriman data melalui internet yang sepenuhnya aman. Kami tidak mengklaim jaminan keamanan mutlak, dan belum menjalani audit keamanan pihak ketiga." } },
+        "8": { "title": "Anak-anak", "body": { "0": "Layanan ini ditujukan untuk pengguna dewasa. Kami tidak dengan sengaja mengumpulkan data pribadi anak di bawah umur tanpa persetujuan orang tua atau wali." } },
+        "9": { "title": "Perubahan kebijakan", "body": { "0": "Kebijakan ini dapat diperbarui. Tanggal berlaku terbaru selalu ditampilkan di bagian atas halaman." } }
+      }
+    },
+    "cookies": {
+      "seo": { "title": "Kebijakan Cookie", "description": "Penjelasan cookie dan penyimpanan lokal yang digunakan website LaundryKu serta cara mengelolanya." },
+      "title": "Kebijakan Cookie",
+      "intro": "Halaman ini menjelaskan cookie dan penyimpanan lokal yang digunakan website LaundryKu. Kami memakainya seminimal mungkin — hanya untuk hal yang membuat website ini berfungsi.",
+      "sections": {
+        "0": { "title": "Apa yang kami gunakan", "body": { "0": "Cookie preferensi bahasa: menyimpan pilihan Bahasa Indonesia atau English supaya tidak perlu dipilih ulang setiap kunjungan.", "1": "Penyimpanan lokal keranjang belanja: menyimpan isi keranjang di browser kamu sendiri, sehingga tidak hilang saat halaman dimuat ulang. Data ini tidak dikirim ke server kami sampai kamu menekan tombol kirim pesanan." } },
+        "1": { "title": "Yang tidak kami gunakan", "body": { "0": "Website ini tidak memasang cookie iklan, pelacak lintas situs, maupun piksel media sosial.", "1": "Kami tidak menjalankan layanan analitik pihak ketiga pada saat dokumen ini ditulis. Bila nanti ditambahkan, halaman ini akan diperbarui lebih dulu." } },
+        "2": { "title": "Cara mengelola", "body": { "0": "Kamu dapat menghapus cookie dan penyimpanan lokal melalui pengaturan browser masing-masing.", "1": "Menghapus penyimpanan lokal akan mengosongkan keranjang belanja, dan preferensi bahasa akan kembali ke Bahasa Indonesia." } }
+      }
+    },
+    "refund": {
+      "seo": { "title": "Kebijakan Klaim & Kompensasi", "description": "Prosedur pengajuan klaim atas kerusakan, kehilangan, atau hasil cucian yang tidak sesuai di LaundryKu." },
+      "title": "Kebijakan Klaim & Kompensasi",
+      "intro": "Kami berusaha mengerjakan setiap pesanan dengan hati-hati, tetapi kesalahan tetap mungkin terjadi. Halaman ini menjelaskan apa yang bisa kamu lakukan bila hasilnya tidak sesuai.",
+      "sections": {
+        "0": { "title": "Batas waktu pelaporan", "body": { "0": "Laporkan maksimal 2x24 jam setelah cucian diterima. Setelah tenggat itu, kami sulit memastikan penyebabnya berasal dari proses pengerjaan kami.", "1": "Sertakan kode pesanan, foto kondisi item, dan penjelasan singkat mengenai masalahnya." } },
+        "1": { "title": "Cucian yang tidak sesuai", "body": { "0": "Bila hasil cucian dinilai belum bersih atau belum rapi, kami akan mengerjakan ulang tanpa biaya tambahan, sepanjang kondisi kain masih memungkinkan.", "1": "Pengerjaan ulang dijadwalkan sesuai antrean yang tersedia." } },
+        "2": { "title": "Kerusakan", "body": { "0": "Bila terjadi kerusakan yang terbukti berasal dari proses pengerjaan kami, kami akan membahas kompensasi secara tertulis bersamamu.", "1": "Besaran kompensasi mempertimbangkan usia pakai, kondisi awal item, dan nilai wajar saat kejadian — bukan harga beli baru.", "2": "Kompensasi tidak berlaku untuk kerusakan akibat cacat kain, keausan wajar, label perawatan yang tidak sesuai, atau benda yang tertinggal di dalam cucian." } },
+        "3": { "title": "Kehilangan", "body": { "0": "Bila ada item yang tidak dapat ditemukan, kami akan melakukan penelusuran terlebih dahulu dan mengabarkan hasilnya.", "1": "Bila item tetap tidak ditemukan, kompensasi dibahas dengan dasar yang sama seperti pada poin kerusakan." } },
+        "4": { "title": "Pembatalan pesanan", "body": { "0": "Pesanan dapat dibatalkan tanpa biaya selama cucian belum dijemput.", "1": "Bila cucian sudah masuk proses, pembatalan dihitung sesuai tahap pengerjaan yang sudah berjalan." } },
+        "5": { "title": "Cara mengajukan", "body": { "0": "Kirim email ke alamat yang tercantum di bawah dengan subjek yang diawali kata KLAIM, lampirkan kode pesanan dan foto.", "1": "Kami akan membalas secara tertulis. Setiap klaim ditangani berdasarkan bukti yang tersedia dan dibahas terbuka." } }
+      }
+    },
+    "accessibility": {
+      "seo": { "title": "Pernyataan Aksesibilitas", "description": "Upaya aksesibilitas website LaundryKu, keterbatasan yang diketahui, dan cara melaporkan hambatan." },
+      "title": "Pernyataan Aksesibilitas",
+      "intro": "Kami ingin website ini bisa digunakan oleh sebanyak mungkin orang, termasuk pengguna pembaca layar dan pengguna yang menavigasi dengan papan ketik.",
+      "sections": {
+        "0": { "title": "Yang sudah kami terapkan", "body": { "0": "Struktur judul yang berurutan dan penanda area halaman (landmark) untuk memudahkan navigasi pembaca layar.", "1": "Tautan lompat ke konten utama pada awal setiap halaman.", "2": "Indikator fokus yang terlihat jelas pada seluruh elemen interaktif.", "3": "Teks alternatif pada gambar yang membawa informasi.", "4": "Penghormatan terhadap pengaturan gerakan minimal (prefers-reduced-motion) pada sistem operasi pengguna.", "5": "Kontras warna yang diupayakan memenuhi rasio minimum untuk teks." } },
+        "1": { "title": "Keterbatasan yang kami ketahui", "body": { "0": "Website ini belum diuji secara menyeluruh oleh auditor aksesibilitas independen.", "1": "Kami belum dapat mengklaim kepatuhan penuh terhadap tingkat WCAG tertentu. Yang bisa kami sampaikan adalah bahwa pedoman tersebut kami jadikan acuan kerja.", "2": "Beberapa elemen dekoratif bergerak masih ada; elemen tersebut dinonaktifkan bila pengguna mengaktifkan pengaturan gerakan minimal." } },
+        "2": { "title": "Melaporkan hambatan", "body": { "0": "Bila kamu menemui bagian yang sulit diakses, kirim email ke alamat di bawah dengan menyebutkan halaman dan perangkat yang digunakan. Laporan seperti ini sangat membantu kami memperbaiki." } }
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Cucian dikerjakan sesuai jenis kainnya, dengan harga dan prosedur yang ditulis terbuka.",
+    "explore": "Jelajahi",
+    "packages": "Paket",
+    "legalTitle": "Legal",
+    "contactTitle": "Kontak",
+    "copyright": "© {year} LaundryKu. Seluruh hak cipta dilindungi.",
+    "builtBy": "Dikelola oleh {name}",
+    "disclaimer": "Harga dan estimasi waktu pada website ini dapat berubah sewaktu-waktu."
+  },
+  "validation": {
+    "fullName": "Nama minimal 3 karakter.",
+    "phone": "Masukkan nomor Indonesia yang valid, contoh 081234567890.",
+    "email": "Masukkan alamat email yang valid.",
+    "address": "Alamat minimal 10 karakter agar kurir mudah menemukan lokasi.",
+    "city": "Isi nama kota atau kabupaten.",
+    "postalCode": "Kode pos terdiri dari 5 angka.",
+    "subject": "Isi subjek pesan.",
+    "message": "Pesan minimal 20 karakter.",
+    "consent": "Persetujuan diperlukan untuk melanjutkan.",
+    "date": "Pilih tanggal penjemputan.",
+    "slot": "Pilih rentang waktu penjemputan.",
+    "cartEmpty": "Keranjang masih kosong.",
+    "formHasErrors": "Ada isian yang perlu diperbaiki. Periksa kembali kolom yang ditandai."
+  },
+  "errors": {
+    "requestFailed": "Permintaan gagal diproses. Coba lagi sebentar lagi.",
+    "unexpected": "Terjadi kesalahan yang tidak terduga. Coba lagi sebentar lagi.",
+    "notFoundTitle": "Halaman tidak ditemukan",
+    "notFoundText": "Alamat yang kamu buka tidak tersedia, atau mungkin sudah dipindahkan.",
+    "generalTitle": "Ada yang tidak beres",
+    "generalText": "Kami sedang memeriksanya. Silakan coba lagi beberapa saat lagi."
+  },
+  "toast": {
+    "addedToCart": "{name} masuk keranjang",
+    "removedFromCart": "Paket dihapus dari keranjang",
+    "cartCleared": "Keranjang dikosongkan",
+    "orderSent": "Pesanan berhasil dikirim",
+    "messageSent": "Pesan berhasil dikirim",
+    "languageChanged": "Bahasa diganti"
+  },
+  "days": {
+    "monday": "Senin",
+    "tuesday": "Selasa",
+    "wednesday": "Rabu",
+    "thursday": "Kamis",
+    "friday": "Jumat",
+    "saturday": "Sabtu",
+    "sunday": "Minggu"
+  },
+  "slots": {
+    "morning": "Pagi",
+    "midday": "Siang",
+    "afternoon": "Sore",
+    "evening": "Malam"
+  }
+}
