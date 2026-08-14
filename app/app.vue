@@ -26,7 +26,7 @@ useJsonLd(() => ({
   'description': t('brand.promise'),
   'url': siteUrl,
   'email': business.value.email,
-  'image': `${siteUrl}/images/og-cover.png`,
+  'image': `${siteUrl}/images/og/cover.jpg`,
   'logo': `${siteUrl}/android-chrome-512x512.png`,
   'inLanguage': locale.value === 'en' ? 'en-US' : 'id-ID',
   'priceRange': 'Rp9.000 - Rp150.000',

@@ -58,7 +58,9 @@ const siteUrl = (config.public.siteUrl as string).replace(/\/$/, '')
 useSeo(() => ({
   title: text.value.name,
   description: `${text.value.tagline} ${t('product.seo.descriptionSuffix')}`,
-  image: item.value.image,
+  // Kartu OG khusus per paket (JPEG 1200x630). Ilustrasi paket berformat SVG
+  // dan tidak bisa dipakai sebagai og:image.
+  image: `/images/og/${item.value.slug}.jpg`,
   type: 'product',
 }))
 
@@ -67,7 +69,8 @@ useJsonLd(() => ({
   '@type': 'Product',
   'name': text.value.name,
   'description': text.value.description,
-  'image': `${siteUrl}${item.value.image}`,
+  // Google tidak menerima SVG untuk gambar produk, jadi dipakai kartu JPEG.
+  'image': `${siteUrl}/images/og/${item.value.slug}.jpg`,
   'brand': { '@type': 'Brand', 'name': 'LaundryKu' },
   'category': categoryLabel(item.value),
   'offers': {

@@ -4,7 +4,7 @@ const scssAbstracts = fileURLToPath(
   new URL('./app/assets/scss/abstracts/index.scss', import.meta.url),
 )
 
-const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://laundryku.example.com'
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://laundryku-ten.vercel.app'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-08-14',

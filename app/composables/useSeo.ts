@@ -8,7 +8,11 @@ export interface SeoOptions {
   /** Judul halaman tanpa nama brand — brand ditambahkan otomatis. */
   title: string
   description: string
-  /** Path gambar OG relatif terhadap origin. Default: cover brand. */
+  /**
+   * Path kartu Open Graph relatif terhadap origin, mis. `/images/og/xxx.jpg`.
+   * Harus JPEG/PNG berukuran 1200×630 — jangan pernah mengisi SVG di sini.
+   * Default: kartu brand.
+   */
   image?: string
   /** Tipe konten Open Graph. */
   type?: 'website' | 'article' | 'product'
@@ -18,7 +22,12 @@ export interface SeoOptions {
   keywords?: string[]
 }
 
-const DEFAULT_OG_IMAGE = '/images/og-cover.png'
+/**
+ * Kartu Open Graph bawaan. Wajib JPEG/PNG absolut — crawler WhatsApp,
+ * Instagram/Meta, dan X tidak merender SVG, sehingga preview akan kosong
+ * bila og:image menunjuk ke berkas SVG.
+ */
+const DEFAULT_OG_IMAGE = '/images/og/cover.jpg'
 
 export function useSeo(options: MaybeRefOrGetter<SeoOptions>) {
   const config = useRuntimeConfig()
@@ -75,6 +84,9 @@ export function useSeo(options: MaybeRefOrGetter<SeoOptions>) {
     ogImageWidth: 1200,
     ogImageHeight: 630,
     ogImageAlt: () => fullTitle.value,
+    ogImageType: 'image/jpeg',
+    // WhatsApp memeriksa og:image:secure_url lebih dulu sebelum og:image.
+    ogImageSecureUrl: () => ogImage.value,
     ogSiteName: brand,
     ogLocale: () => (locale.value === 'en' ? 'en_US' : 'id_ID'),
     ogLocaleAlternate: () => (locale.value === 'en' ? ['id_ID'] : ['en_US']),

@@ -19,6 +19,7 @@ import sharp from 'sharp'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const PACKAGE_DIR = resolve(ROOT, 'public/images/packages')
 const PUBLIC_DIR = resolve(ROOT, 'public')
+const OG_DIR = resolve(ROOT, 'public/images/og')
 
 const WIDTH = 900
 const HEIGHT = 1125
@@ -60,6 +61,29 @@ const ARTWORKS = [
   { slug: 'honey-oat', motif: 'weave', palette: ['#3A2A08', '#8A6516', '#DDB martian', '#FBF2DC'], accent: '#EDCB7A' },
   { slug: 'rose-champagne', motif: 'gown', palette: ['#3D1226', '#8A2E52', '#E08CA8', '#FFEFF4'], accent: '#F5C9D6' },
 ]
+
+/**
+ * Nama paket untuk kartu Open Graph. Ini adalah nama merek yang identik di
+ * kedua bahasa, jadi tidak perlu melewati i18n. Bila nama paket di
+ * `i18n/locales/*.json` berubah, perbarui juga di sini.
+ */
+const PACKAGE_TITLES = {
+  'vanilla-cashmere': 'Vanilla Cashmere',
+  'citrus-sorbet': 'Citrus Sorbet',
+  'midnight-jasmine': 'Midnight Jasmine',
+  'cotton-cloud': 'Cotton Cloud',
+  'matcha-mint': 'Matcha Mint',
+  'royal-oud': 'Royal Oud',
+  'peach-blossom': 'Peach Blossom',
+  'caramel-macchiato': 'Caramel Macchiato',
+  'lavender-milk': 'Lavender Milk',
+  'sea-salt-breeze': 'Sea Salt Breeze',
+  'honey-oat': 'Honey Oat',
+  'rose-champagne': 'Rose Champagne',
+}
+
+/** Jumlah pilihan aroma di `shared/catalog/fragrances.ts`. */
+const FRAGRANCE_COUNT = 7
 
 // Perbaikan nilai palet yang harus valid hex (guard sederhana saat generate).
 ARTWORKS.find((a) => a.slug === 'honey-oat').palette[2] = '#DDB65E'
@@ -311,39 +335,133 @@ function buildFaviconSvg() {
 `
 }
 
-function buildOgImageSvg() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+/* -----------------------------------------------------------------------------
+ * Kartu Open Graph (1200×630).
+ *
+ * Dirender sebagai JPEG, bukan SVG/PNG, karena:
+ *   - Crawler WhatsApp, Instagram/Meta, dan X tidak merender SVG sama sekali.
+ *   - WhatsApp memotong thumbnail bila berkasnya terlalu besar; JPEG mutu 82
+ *     menahan ukuran jauh di bawah 300 KB, sedangkan PNG 1200×630 mudah
+ *     menembus 400 KB.
+ * -------------------------------------------------------------------------- */
+const OG_WIDTH = 1200
+const OG_HEIGHT = 630
+/** Lebar panel ilustrasi di sisi kanan kartu. */
+const OG_PANEL = 470
+
+/** Latar gelap bersama untuk semua kartu OG. */
+function buildOgBackgroundSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}" width="${OG_WIDTH}" height="${OG_HEIGHT}">
   <defs>
     <linearGradient id="og-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0B1120"/>
       <stop offset="55%" stop-color="#16224A"/>
       <stop offset="100%" stop-color="#0B1120"/>
     </linearGradient>
+    <radialGradient id="og-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#63E6BE" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#63E6BE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="${OG_WIDTH}" height="${OG_HEIGHT}" fill="url(#og-bg)"/>
+  <circle cx="150" cy="560" r="280" fill="url(#og-glow)" opacity="0.7"/>
+</svg>
+`
+}
+
+/** Lapisan teks + gradasi yang ditumpuk di atas ilustrasi. */
+function buildOgOverlaySvg({ eyebrow, title, lines, footer, titleSize = 76 }) {
+  const bodyLines = lines
+    .map((line, index) => `<text x="80" y="${430 + index * 42}" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#B9C2D6">${escapeXml(line)}</text>`)
+    .join('\n  ')
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}" width="${OG_WIDTH}" height="${OG_HEIGHT}">
+  <defs>
     <linearGradient id="og-accent" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#63E6BE"/>
       <stop offset="100%" stop-color="#D8B36A"/>
     </linearGradient>
-    <radialGradient id="og-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#63E6BE" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#63E6BE" stop-opacity="0"/>
-    </radialGradient>
   </defs>
-  <rect width="1200" height="630" fill="url(#og-bg)"/>
-  <circle cx="1010" cy="150" r="300" fill="url(#og-glow)"/>
-  <circle cx="180" cy="540" r="260" fill="url(#og-glow)" opacity="0.6"/>
-  <g opacity="0.5">
-    <circle cx="980" cy="330" r="150" fill="none" stroke="#D8B36A" stroke-opacity="0.4" stroke-width="2"/>
-    <circle cx="980" cy="330" r="200" fill="none" stroke="#D8B36A" stroke-opacity="0.25" stroke-width="2"/>
-    <circle cx="980" cy="330" r="250" fill="none" stroke="#D8B36A" stroke-opacity="0.14" stroke-width="2"/>
-  </g>
-  <rect x="80" y="252" width="64" height="4" rx="2" fill="url(#og-accent)"/>
-  <text x="80" y="210" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="8" fill="#D8B36A">ATELIER LAUNDRY</text>
-  <text x="80" y="340" font-family="Georgia, 'Times New Roman', serif" font-size="76" fill="#F6F2EA">LaundryKu</text>
-  <text x="80" y="410" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#B9C2D6">Antar-jemput, dicuci per jenis kain,</text>
-  <text x="80" y="452" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#B9C2D6">dan diwangikan sesuai pilihanmu.</text>
-  <text x="80" y="540" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="3" fill="#63E6BE">12 PAKET SIGNATURE · 6 PILIHAN AROMA</text>
+  <text x="80" y="210" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="7" fill="#D8B36A">${escapeXml(eyebrow)}</text>
+  <rect x="80" y="248" width="64" height="4" rx="2" fill="url(#og-accent)"/>
+  <text x="80" y="352" font-family="Georgia, 'Times New Roman', serif" font-size="${titleSize}" fill="#F6F2EA">${escapeXml(title)}</text>
+  ${bodyLines}
+  <text x="80" y="546" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="3" fill="#63E6BE">${escapeXml(footer)}</text>
 </svg>
 `
+}
+
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+/**
+ * Susun satu kartu OG: latar gelap, panel ilustrasi di kanan, lalu lapisan teks.
+ * `artworkSvg` boleh null untuk kartu brand tanpa ilustrasi paket.
+ */
+async function composeOgCard({ artworkSvg, overlay }) {
+  // density 72 = 1 unit SVG menjadi tepat 1 piksel. Wajib, karena nilai lain
+  // (mis. 96) membuat librsvg menskalakan kanvas sehingga koordinat panel
+  // ilustrasi dan gradasi tidak lagi sejajar dengan lapisan teks.
+  const background = await sharp(Buffer.from(buildOgBackgroundSvg()), { density: 72 })
+    .png()
+    .toBuffer()
+
+  const layers = []
+
+  if (artworkSvg) {
+    // Diperbesar 12% lalu dipotong dari tengah agar bingkai membulat milik
+    // ilustrasi paket tidak ikut terlihat sebagai garis di tepi kartu.
+    const oversize = 1.12
+    const panel = await sharp(Buffer.from(artworkSvg), { density: 72 })
+      .resize(Math.round(OG_PANEL * oversize), Math.round(OG_HEIGHT * oversize), {
+        fit: 'cover',
+        position: 'centre',
+      })
+      .extract({
+        left: Math.round((OG_PANEL * oversize - OG_PANEL) / 2),
+        top: Math.round((OG_HEIGHT * oversize - OG_HEIGHT) / 2),
+        width: OG_PANEL,
+        height: OG_HEIGHT,
+      })
+      .png()
+      .toBuffer()
+
+    // Sisi kiri ilustrasi dibuat memudar lewat alpha mask, bukan ditimpa
+    // persegi gelap. Dengan begitu ilustrasi menyatu dengan gradasi latar
+    // dan tidak muncul garis sambungan vertikal.
+    const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${OG_PANEL}" height="${OG_HEIGHT}">
+  <defs>
+    <linearGradient id="mask" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#fff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="${OG_PANEL}" height="${OG_HEIGHT}" fill="url(#mask)"/>
+</svg>`)
+
+    const fadedPanel = await sharp(panel)
+      .composite([{ input: await sharp(mask, { density: 72 }).png().toBuffer(), blend: 'dest-in' }])
+      .png()
+      .toBuffer()
+
+    layers.push({ input: fadedPanel, left: OG_WIDTH - OG_PANEL, top: 0 })
+  }
+
+  const overlayBuffer = await sharp(Buffer.from(buildOgOverlaySvg(overlay)), { density: 72 })
+    .png()
+    .toBuffer()
+  layers.push({ input: overlayBuffer, left: 0, top: 0 })
+
+  return sharp(background)
+    .composite(layers)
+    .jpeg({ quality: 82, progressive: true, mozjpeg: true })
+    .toBuffer()
 }
 
 /** Bungkus PNG menjadi container .ico (ICO mendukung payload PNG apa adanya). */
@@ -400,11 +518,41 @@ async function main() {
   await writeFile(resolve(PUBLIC_DIR, 'favicon.ico'), pngToIco(icoSource, 48))
   console.log('✓ favicon (SVG, PNG 16/32/180/192/512, ICO) dibuat')
 
-  const ogSvg = buildOgImageSvg()
-  await writeFile(resolve(PUBLIC_DIR, 'images/og-cover.svg'), ogSvg, 'utf8')
-  const ogPng = await sharp(Buffer.from(ogSvg), { density: 144 }).png().toBuffer()
-  await writeFile(resolve(PUBLIC_DIR, 'images/og-cover.png'), ogPng)
-  console.log('✓ Open Graph cover dibuat')
+  // -- Kartu Open Graph ------------------------------------------------------
+  await mkdir(OG_DIR, { recursive: true })
+
+  const coverArtwork = ARTWORKS.find(item => item.slug === 'midnight-jasmine')
+  const cover = await composeOgCard({
+    artworkSvg: buildPackageSvg(coverArtwork),
+    overlay: {
+      eyebrow: 'ATELIER LAUNDRY',
+      title: 'LaundryKu',
+      lines: [
+        'Antar-jemput, dicuci per jenis kain,',
+        'dan diwangikan sesuai pilihanmu.',
+      ],
+      footer: `${ARTWORKS.length} PAKET SIGNATURE · ${FRAGRANCE_COUNT} PILIHAN AROMA`,
+    },
+  })
+  await writeFile(resolve(OG_DIR, 'cover.jpg'), cover)
+
+  // Satu kartu per paket: halaman detail tidak boleh memakai ilustrasi SVG
+  // sebagai og:image karena crawler media sosial tidak merender SVG.
+  for (const artwork of ARTWORKS) {
+    const card = await composeOgCard({
+      artworkSvg: buildPackageSvg(artwork),
+      overlay: {
+        eyebrow: 'PAKET SIGNATURE',
+        title: PACKAGE_TITLES[artwork.slug],
+        lines: ['LaundryKu — Atelier Laundry'],
+        footer: 'ANTAR-JEMPUT · PILIH AROMANYA SENDIRI',
+        titleSize: PACKAGE_TITLES[artwork.slug].length > 16 ? 58 : 68,
+      },
+    })
+    await writeFile(resolve(OG_DIR, `${artwork.slug}.jpg`), card)
+  }
+
+  console.log(`✓ ${ARTWORKS.length + 1} kartu Open Graph (JPEG 1200×630) dibuat di public/images/og`)
 }
 
 main().catch((error) => {

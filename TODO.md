@@ -24,8 +24,10 @@ Isi di `shared/config/site.ts`.
 - [ ] **Area layanan** — halaman `/about` dan FAQ menyebut area masih
       difinalkan; ganti setelah ditentukan.
 - [ ] **Akun media sosial** (`instagram`, `tiktok`).
-- [ ] **Domain produksi** — set `NUXT_PUBLIC_SITE_URL`; sekarang default ke
-      `https://laundryku.example.com`.
+- [x] **Domain produksi** — default sudah `https://laundryku-ten.vercel.app`.
+      Ganti `NUXT_PUBLIC_SITE_URL` bila nanti pindah ke domain sendiri, lalu
+      minta ulang scraping di Facebook Sharing Debugger agar cache preview
+      WhatsApp/Instagram ikut diperbarui.
 
 ---
 

@@ -85,6 +85,35 @@ public/              Aset statis hasil generate
 
 ---
 
+## 3b. Aturan kartu Open Graph (preview WhatsApp / Instagram / Meta)
+
+Crawler WhatsApp, Instagram/Meta, dan X **tidak merender SVG**. Karena ilustrasi
+paket berformat SVG, setiap halaman memakai kartu JPEG terpisah di
+`public/images/og/`:
+
+- `cover.jpg` — kartu brand, dipakai semua halaman non-produk.
+- `<slug>.jpg` — satu kartu per paket, dipakai halaman `/services/<slug>`.
+
+Aturan yang wajib dijaga:
+
+1. **`og:image` tidak boleh SVG.** Prop `image` pada `useSeo()` hanya menerima
+   JPEG/PNG 1200×630.
+2. **Ukuran berkas di bawah ~300 KB.** WhatsApp membuang thumbnail yang lebih
+   besar. Kartu saat ini 29–40 KB (JPEG mutu 82).
+3. **Dimensi harus tepat 1200×630**, sesuai `og:image:width/height` yang
+   dideklarasikan `useSeo()`. Di `scripts/generate-assets.mjs` hal ini dijaga
+   dengan `density: 72` saat merender SVG (nilai lain membuat librsvg
+   menskalakan kanvas sehingga koordinat teks dan ilustrasi tidak sejajar).
+4. **`og:image:secure_url` dan `og:image:type` ikut disertakan** — WhatsApp
+   membaca `secure_url` lebih dulu.
+5. Menambah paket berarti menambah entri di `PACKAGE_TITLES` pada
+   `scripts/generate-assets.mjs`, lalu jalankan `npm run assets:generate`.
+6. Setelah domain produksi berubah, minta ulang scraping di
+   [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/)
+   karena WhatsApp dan Instagram memakai cache Meta.
+
+---
+
 ## 4. Aturan styling
 
 - **Tidak ada CSS inline.** Tidak ada atribut `style="..."`, tidak ada
